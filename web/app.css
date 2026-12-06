@@ -29,7 +29,7 @@ body {
   font: 16px/1.5 Nunito, system-ui, sans-serif;
   padding-bottom: calc(72px + env(safe-area-inset-bottom));
 }
-h1, h2, h3, .pixel { font-family: "Pixelify Sans", Nunito, sans-serif; font-weight: 700; letter-spacing: .01em; }
+h1, h2, h3, .pixel { font-family: "Fredoka", Nunito, sans-serif; font-weight: 700; letter-spacing: .01em; }
 h2 { font-size: 20px; margin: 0 0 10px; }
 h3 { font-size: 17px; margin: 0 0 8px; }
 a { color: inherit; }
@@ -40,7 +40,7 @@ button, input, select { font: inherit; }
   position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; padding: 10px max(16px, 4vw); background: var(--fondo); border-bottom: 2px solid var(--linea);
 }
-.marca { font: 700 26px/1 "Pixelify Sans", sans-serif; text-decoration: none; }
+.marca { font: 700 26px/1 "Fredoka", sans-serif; text-decoration: none; }
 .chips { display: flex; gap: 8px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
@@ -89,7 +89,7 @@ button, input, select { font: inherit; }
   box-shadow: var(--sombra);
 }
 .tarjeta.ancha { grid-column: 1 / -1; }
-.tarjeta .cifra { font: 700 28px/1.1 "Pixelify Sans", sans-serif; }
+.tarjeta .cifra { font: 700 28px/1.1 "Fredoka", sans-serif; }
 .tarjeta .cifra small { font-size: 16px; color: var(--suave); }
 .tarjeta p { margin: 6px 0 0; color: var(--suave); font-size: 14px; }
 .etiqueta { font-size: 13px; font-weight: 800; color: var(--suave); }
@@ -119,7 +119,7 @@ label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
 .fila > * { flex: 1 1 140px; }
 .fila > button { flex: 0 0 auto; }
 .stepper { display: flex; gap: 8px; align-items: stretch; }
-.stepper input { text-align: center; font: 700 26px "Pixelify Sans", sans-serif; }
+.stepper input { text-align: center; font: 700 26px "Fredoka", sans-serif; }
 .stepper button { min-width: 52px; font-size: 22px; padding: 0; }
 .seccion { margin-top: 18px; }
 .lista { list-style: none; margin: 0; padding: 0; }
@@ -154,13 +154,13 @@ dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-t
 .toast.on { opacity: 1; }
 .evolucion { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(27, 22, 40, .75); }
 .evolucion-caja { background: var(--tarjeta); border: 3px solid var(--tinta); border-radius: 24px; padding: 22px; text-align: center; width: min(90vw, 340px); }
-.evolucion-titulo { font: 700 24px "Pixelify Sans", sans-serif; margin: 0 0 10px; }
+.evolucion-titulo { font: 700 24px "Fredoka", sans-serif; margin: 0 0 10px; }
 .evolucion canvas { width: 192px; height: 192px; image-rendering: pixelated; animation: brillo 1.2s ease-in-out 3; }
 @keyframes brillo { 50% { transform: scale(1.12); filter: brightness(1.35); } }
 
 /* ---------- tienda y armario ---------- */
 .saldo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
-.saldo .cifra { font: 700 26px "Pixelify Sans", sans-serif; }
+.saldo .cifra { font: 700 26px "Fredoka", sans-serif; }
 .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .producto {
   display: grid; gap: 6px; text-align: left; background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--tinta);
@@ -169,7 +169,7 @@ dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-t
 .producto:active { transform: translateY(2px); }
 .producto canvas { width: 72px; height: 72px; padding: 8px; image-rendering: pixelated; justify-self: center; background: var(--fondo); border-radius: 12px; }
 .producto .nombre { font-weight: 800; }
-.producto .precio { font: 700 18px "Pixelify Sans", sans-serif; }
+.producto .precio { font: 700 18px "Fredoka", sans-serif; }
 .producto .precio .ico { color: var(--moneda-osc); }
 .producto .estado { font-size: 13px; color: var(--suave); }
 .producto[data-estado="tiene"] { border-color: var(--menta-osc); }
@@ -193,7 +193,7 @@ dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-t
 .tutorial-puntos i { width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--tinta); }
 .tutorial-puntos i.on { background: var(--moneda); }
 .tutorial-dibujo { width: 160px; height: 160px; image-rendering: pixelated; margin: 12px auto 4px; display: block; background: #fffdf6; border: 2px solid var(--tinta); border-radius: 18px; }
-.tutorial-titulo { font: 700 24px/1.15 "Pixelify Sans", sans-serif; margin: 8px 0 6px; outline: none; }
+.tutorial-titulo { font: 700 24px/1.15 "Fredoka", sans-serif; margin: 8px 0 6px; outline: none; }
 .tutorial-texto { margin: 0 auto; max-width: 34ch; }
 .tutorial-pie { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .tutorial-pie button { flex: 1; }
