@@ -134,7 +134,11 @@ CARAS = {  # 10×5, pivote (5, 1): fila de los ojos
     "triste":  [".k......k.", "..k....k..", "..k....k..", "....kk....", "...k..k..."],
     "enfermo": ["..........", ".kkk..kkk.", "..........", "..k.kk.k..", "...k..k..."],
     "grave":   [".k.k..k.k.", "..k....k..", ".k.k..k.k.", "....kk....", "...k..k..."],
+    # fotograma de parpadeo (para la animación): ojos cerrados, boca neutra
+    "parpadeo": ["..........", ".kk....kk.", "..........", "..........", "....kk...."],
 }
+
+CORAZON = [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."]
 
 EFECTOS = {
     "gota":  ([".n.", "nin", "nin", ".n."], [-6, 3], "cara"),
@@ -240,6 +244,8 @@ def main():
     for nombre, (filas, _, _) in EFECTOS.items():
         escribir(SRC / "provisional" / f"efecto_{nombre}.txt", filas)
     especie["caras"] = {n: {"sprite": f"provisional/cara_{n}", "pivote": [5, 1], "anclaje": "cara"} for n in CARAS}
+    escribir(SRC / "provisional" / "corazon.txt", CORAZON)
+    especie["animacion"] = {"corazon": "provisional/corazon"}
     especie["efectos"] = {
         "enferma": [{"sprite": "provisional/efecto_gota", "pivote": EFECTOS["gota"][1], "anclaje": "cara"}],
         "grave": [{"sprite": "provisional/efecto_hielo", "pivote": EFECTOS["hielo"][1], "anclaje": "cabeza"},

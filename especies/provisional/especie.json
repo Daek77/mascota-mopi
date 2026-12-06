@@ -205,6 +205,14 @@
         1
       ],
       "anclaje": "cara"
+    },
+    "parpadeo": {
+      "sprite": "provisional/cara_parpadeo",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
     }
   },
   "efectos": {
@@ -236,5 +244,8 @@
         "anclaje": "cara"
       }
     ]
+  },
+  "animacion": {
+    "corazon": "provisional/corazon"
   }
 }

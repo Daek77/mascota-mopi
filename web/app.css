@@ -63,10 +63,9 @@ button, input, select { font: inherit; }
   display: grid; place-items: center; padding: 10px 0 6px; overflow: hidden;
 }
 .pantalla canvas {
-  width: min(70vw, 288px); height: auto; aspect-ratio: 1; image-rendering: pixelated; display: block;
-  animation: rebote 2.4s ease-in-out infinite;
+  width: 288px; height: auto; image-rendering: pixelated; display: block; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-@keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .bocadillo {
   margin: 12px auto 0; max-width: 34ch; text-align: center; background: var(--tarjeta); color: var(--tinta);
   border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 14px; font-weight: 700; position: relative;
@@ -184,6 +183,6 @@ dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-t
 
 @media (max-width: 420px) { .tarjeta .cifra { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) {
-  .pantalla canvas, .evolucion canvas { animation: none; }
+  .evolucion canvas { animation: none; }
   .barra-prog i { transition: none; }
 }

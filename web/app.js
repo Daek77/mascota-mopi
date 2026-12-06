@@ -1,6 +1,6 @@
 // Web de Mopi: pinta lo que devuelve la API. No calcula reglas del juego.
 import { api, ErrorApi } from './api.js?v=__VERSION__';
-import { dibujar, dibujarObjeto } from './render.js?v=__VERSION__';
+import { dibujar, dibujarObjeto, animar, PANTALLA } from './render.js?v=__VERSION__';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -116,6 +116,17 @@ function pintarCabecera() {
   document.title = nombre;
 }
 
+// ---------- animación ----------
+let animacion = null;
+/** Escala la pantalla a un múltiplo entero de píxeles para que el pixel art se vea nítido. */
+function ajustarPantalla() {
+  const lienzo = $('lienzo'), caja = $('pantalla');
+  if (!lienzo || !caja) return;
+  const escala = Math.max(3, Math.floor((caja.clientWidth - 16) / PANTALLA.ancho));
+  lienzo.style.width = `${PANTALLA.ancho * Math.min(escala, 8)}px`;
+}
+window.addEventListener('resize', ajustarPantalla);
+
 // ---------- textos ----------
 function frase(m, nombre) {
   if (m.salud === 'grave') return `${nombre} está muy malito… necesita ${m.dosis_pendientes} medicinas.`;
@@ -161,7 +172,7 @@ async function vistaInicio(v) {
 
   v.innerHTML = `
     <section class="aparato">
-      <div class="pantalla"><canvas id="lienzo" width="32" height="32" role="img" aria-label="${esc(nombre)}, ${esc(m.etapa_nombre)}"></canvas></div>
+      <div class="pantalla" id="pantalla"><canvas id="lienzo" role="img" aria-label="${esc(nombre)}, ${esc(m.etapa_nombre)}. Tócalo para saludar."></canvas></div>
       <p class="bocadillo">${esc(frase(m, nombre))}</p>
       <div class="etapa"><span class="pixel">${esc(m.etapa_nombre)}</span><span>Nivel ${m.nivel} · ${m.xp}/${m.xp_siguiente} XP</span></div>
       <div class="barra-prog xp" style="margin-top:6px"><i style="width:${pctXp}%"></i></div>
@@ -202,7 +213,9 @@ async function vistaInicio(v) {
     </div>`;
 
   $('curar')?.addEventListener('click', () => hacer('compra', { item: 'medicina' }, { exito: 'Medicina dada 💊' }));
-  await dibujar($('lienzo'), m, especie, tienda);
+  animacion = animar($('lienzo'), m, especie, tienda);
+  ajustarPantalla();
+  $('lienzo').addEventListener('click', () => animacion?.tocar());
   comprobarEvolucion();
 }
 
@@ -504,6 +517,7 @@ async function mostrarVista() {
   document.querySelectorAll('.nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.vista === vista));
   document.querySelectorAll('.nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
   if (vista === 'admin') $('nav-admin').hidden = false;
+  animacion?.parar(); animacion = null;
   await VISTAS[vista]($('vista'));
 }
 
