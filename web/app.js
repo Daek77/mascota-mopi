@@ -1,6 +1,6 @@
 // Web de Mopi: pinta lo que devuelve la API. No calcula reglas del juego.
 import { api, ErrorApi } from './api.js';
-import { dibujar } from './render.js';
+import { dibujar, dibujarObjeto } from './render.js';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -214,6 +214,98 @@ function vistaHistorial(v) {
       : '<li>Todavía no ha pasado nada. ¡El juego empieza con el primer registro!</li>'}</ul>`;
 }
 
+// ---------- tienda ----------
+const NOMBRE_HUECO = { cabeza: 'Cabeza', cara: 'Cara', cuello: 'Cuello', espalda: 'Espalda', fondo: 'Fondo' };
+
+/** Situación de un objeto para el equipo: se puede comprar o por qué no. */
+function situacion(item) {
+  const { estado } = datos;
+  if (item.tipo === 'cosmetico' && estado.armario.includes(item.id)) return { clave: 'tiene', texto: 'En el armario' };
+  if (item.nivel_minimo && estado.mascota.nivel < item.nivel_minimo) return { clave: 'bloqueado', texto: `Se desbloquea en el nivel ${item.nivel_minimo}` };
+  if (item.tipo === 'medicina' && estado.mascota.dosis_pendientes === 0) return { clave: 'innecesario', texto: 'Mopi está sana' };
+  if (estado.economia.monedas < item.precio) return { clave: 'caro', texto: `Faltan ${item.precio - estado.economia.monedas} monedas` };
+  return { clave: 'ok', texto: 'Disponible' };
+}
+
+function descripcion(item) {
+  if (item.tipo === 'medicina') return 'Cura una dosis';
+  if (item.tipo === 'consumible') return `+${item.alegria} ${item.alegria === 1 ? 'día' : 'días'} de alegría`;
+  return NOMBRE_HUECO[item.hueco];
+}
+
+async function abrirProducto(item) {
+  const { estado, especie, tienda } = datos;
+  const sit = situacion(item);
+  const probar = item.tipo === 'cosmetico';
+  const puede = sit.clave === 'ok' && !sinConexion;
+  const ok = await dialogo({
+    titulo: `${item.nombre} · ${item.precio} ●`,
+    html: `${probar ? '<canvas id="previa" class="vista-previa" width="32" height="32"></canvas>' : ''}
+      <p>${esc(descripcion(item))}. ${sit.clave === 'ok' ? '' : `<b>${esc(sit.texto)}.</b>`}</p>
+      ${probar && sit.clave !== 'tiene' ? '<p class="etiqueta">Así le quedaría a Mopi.</p>' : ''}`,
+    ok: puede ? 'Comprar' : 'Vale',
+    cancelar: puede ? 'Ahora no' : 'Cerrar',
+    alAbrir: () => {
+      if (probar) dibujar($('previa'), { ...estado.mascota, equipado: { ...estado.mascota.equipado, [item.hueco]: item.id } }, especie, tienda);
+    },
+  });
+  if (!ok || !puede) return;
+  const comprado = await hacer('compra', { item: item.id }, { exito: `¡Comprado: ${item.nombre}!` });
+  // un cosmético recién comprado se pone directamente
+  if (comprado && item.tipo === 'cosmetico') await hacer('equipar', { hueco: item.hueco, item: item.id });
+}
+
+async function vistaTienda(v) {
+  const { estado, tienda } = datos;
+  const grupos = [
+    ['Cuidados', tienda.filter(i => i.tipo !== 'cosmetico')],
+    ['Ropa y accesorios', tienda.filter(i => i.tipo === 'cosmetico' && i.hueco !== 'fondo')],
+    ['Fondos', tienda.filter(i => i.hueco === 'fondo')],
+  ].filter(([, items]) => items.length);
+  v.innerHTML = `
+    <div class="saldo"><h2>Tienda</h2><span class="cifra"><span style="color:var(--moneda-osc)">●</span> ${estado.economia.monedas}</span></div>
+    <p class="etiqueta">Cada mPOS da ${num(estado.economia.multiplicador)} ${estado.economia.multiplicador === 1 ? 'moneda' : 'monedas'}. Toca un objeto para verlo.</p>
+    ${grupos.map(([titulo, items]) => `
+      <section class="seccion"><h3>${titulo}</h3><div class="productos">${items.map(it => {
+        const sit = situacion(it);
+        return `<button class="producto" data-item="${esc(it.id)}" data-estado="${sit.clave}">
+          <canvas width="32" height="32" data-icono="${esc(it.id)}"></canvas>
+          <span class="nombre">${esc(it.nombre)}</span>
+          <span class="precio"><span class="ico">●</span> ${it.precio}</span>
+          <span class="estado">${esc(sit.clave === 'ok' ? descripcion(it) : sit.texto)}</span>
+        </button>`;
+      }).join('')}</div></section>`).join('')}`;
+  v.querySelectorAll('[data-item]').forEach(b => b.addEventListener('click', () => abrirProducto(tienda.find(i => i.id === b.dataset.item))));
+  await Promise.all([...v.querySelectorAll('[data-icono]')].map(c => dibujarObjeto(c, tienda.find(i => i.id === c.dataset.icono))));
+}
+
+// ---------- armario ----------
+async function vistaArmario(v) {
+  const { estado, especie, tienda } = datos;
+  const m = estado.mascota;
+  const propios = tienda.filter(i => estado.armario.includes(i.id));
+  const huecos = Object.keys(NOMBRE_HUECO).filter(h => propios.some(i => i.hueco === h));
+  v.innerHTML = `
+    <h2>Armario</h2>
+    <canvas id="armario-mopi" class="vista-previa" width="32" height="32" role="img" aria-label="Mopi con lo que lleva puesto"></canvas>
+    ${propios.length ? `<p class="etiqueta" style="text-align:center">Toca una prenda para ponérsela o quitársela.</p>
+      <div class="huecos">${huecos.map(h => `
+        <section><h3>${NOMBRE_HUECO[h]}</h3><div class="hueco-items">${propios.filter(i => i.hueco === h).map(it => `
+          <button class="prenda" data-hueco="${h}" data-prenda="${esc(it.id)}" aria-pressed="${m.equipado[h] === it.id}" ${sinConexion ? 'disabled' : ''}>
+            <canvas width="32" height="32" data-icono="${esc(it.id)}"></canvas>${esc(it.nombre)}</button>`).join('')}
+        </div></section>`).join('')}</div>`
+      : `<p style="text-align:center">Todavía no hay nada en el armario.</p>
+         <p style="text-align:center"><a class="boton" href="#tienda" style="display:inline-grid;place-items:center;text-decoration:none">Ir a la tienda</a></p>`}`;
+  v.querySelectorAll('[data-prenda]').forEach(b => b.addEventListener('click', () => {
+    const puesto = b.getAttribute('aria-pressed') === 'true';
+    hacer('equipar', { hueco: b.dataset.hueco, item: puesto ? null : b.dataset.prenda });
+  }));
+  await Promise.all([
+    dibujar($('armario-mopi'), m, especie, tienda),
+    ...[...v.querySelectorAll('[data-icono]')].map(c => dibujarObjeto(c, tienda.find(i => i.id === c.dataset.icono))),
+  ]);
+}
+
 // ---------- panel de administración ----------
 function resumenEvento(e) {
   const d = e.datos, t = datos.tienda;
@@ -405,7 +497,7 @@ async function comprobarEvolucion() {
 $('evolucion-ok').addEventListener('click', () => { $('evolucion').hidden = true; });
 
 // ---------- navegación por hash ----------
-const VISTAS = { inicio: vistaInicio, historial: vistaHistorial, admin: vistaAdmin };
+const VISTAS = { inicio: vistaInicio, tienda: vistaTienda, armario: vistaArmario, historial: vistaHistorial, admin: vistaAdmin };
 async function mostrarVista() {
   const nombre = (location.hash.slice(1) || 'inicio');
   const vista = VISTAS[nombre] ? nombre : 'inicio';

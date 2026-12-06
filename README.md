@@ -9,7 +9,7 @@
 - [x] Fase 2: API (Cloudflare Worker + D1) — código y tests; falta configurar Cloudflare
 - [x] Fase 3: sprites provisionales (`npm run sprites`, ver `docs/hoja_prueba.png`)
 - [x] Fase 4: web (inicio, historial, admin, modo sin conexión)
-- [ ] Fase 5: tienda + armario
+- [x] Fase 5: tienda (con vista previa) + armario
 - [ ] Fase 6: lanzamiento
 
 ## Tests y desarrollo local

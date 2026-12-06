@@ -43,3 +43,16 @@ export async function dibujar(canvas, mascota, especie, tienda) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   lista.forEach((p, i) => { if (imgs[i]) ctx.drawImage(imgs[i], p.x, p.y); });
 }
+
+/** Dibuja un objeto suelto, centrado y ampliado (miniaturas de la tienda y el armario). */
+export async function dibujarObjeto(canvas, item) {
+  if (!item?.sprite) return;
+  const img = await cargar(item.sprite).catch(() => null);
+  if (!img) return;
+  // el lienzo se ajusta al objeto (cuadrado + 1 px de margen) para que la miniatura se vea grande
+  const lado = Math.max(img.width, img.height) + 2;
+  canvas.width = canvas.height = lado;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, Math.floor((lado - img.width) / 2), Math.floor((lado - img.height) / 2));
+}

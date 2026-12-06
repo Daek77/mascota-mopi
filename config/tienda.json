@@ -1,7 +1,7 @@
 [
-  {"id": "medicina", "nombre": "Medicina", "tipo": "medicina", "precio": 8},
-  {"id": "galleta", "nombre": "Galleta", "tipo": "consumible", "precio": 3, "alegria": 1},
-  {"id": "pelota", "nombre": "Pelota", "tipo": "consumible", "precio": 5, "alegria": 2},
+  {"id": "medicina", "nombre": "Medicina", "tipo": "medicina", "precio": 8, "sprite": "iconos/medicina"},
+  {"id": "galleta", "nombre": "Galleta", "tipo": "consumible", "precio": 3, "alegria": 1, "sprite": "iconos/galleta"},
+  {"id": "pelota", "nombre": "Pelota", "tipo": "consumible", "precio": 5, "alegria": 2, "sprite": "iconos/pelota"},
   {"id": "gorra", "nombre": "Gorra", "tipo": "cosmetico", "precio": 15, "hueco": "cabeza", "sprite": "accesorios/gorra", "pivote": [6, 4]},
   {"id": "gorro_navidad", "nombre": "Gorro navideño", "tipo": "cosmetico", "precio": 20, "hueco": "cabeza", "sprite": "accesorios/gorro_navidad", "pivote": [5, 7]},
   {"id": "gafas_sol", "nombre": "Gafas de sol", "tipo": "cosmetico", "precio": 20, "hueco": "cara", "sprite": "accesorios/gafas_sol", "pivote": [6, 1]},

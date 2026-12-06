@@ -187,6 +187,41 @@ ACCESORIOS = {
 }
 
 
+ICONOS = {  # para la tienda: objetos que no se llevan puestos
+    "medicina": [
+        ".kkkkkkkkkk.",
+        "kwwwwkrrrrrk",
+        "kwwwwkrrrrrk",
+        "kEEEEkRRRRRk",
+        ".kkkkkkkkkk.",
+    ],
+    "galleta": [
+        "...kkkk...",
+        ".kkEEEEkk.",
+        ".kEEkEEEk.",
+        "kEEEEEEEEk",
+        "kEkEEEEkEk",
+        "kEEEEEEEEk",
+        "kEEEkEEEEk",
+        ".kEEEEEEk.",
+        ".kkEEEEkk.",
+        "...kkkk...",
+    ],
+    "pelota": [
+        "...kkkk...",
+        ".kkrrrrkk.",
+        ".kwrrrrrk.",
+        "krwrrrrrrk",
+        "kyyyyyyyyk",
+        "kyyyyyyyyk",
+        "kRrrrrrrRk",
+        ".kRrrrrRk.",
+        ".kkRRRRkk.",
+        "...kkkk...",
+    ],
+}
+
+
 def escribir(ruta, filas):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text("\n".join("".join(f) for f in filas) + "\n")
@@ -220,6 +255,9 @@ def main():
             escribir(SRC / "accesorios" / f"{item['id']}.txt", filas)
             item["sprite"] = f"accesorios/{item['id']}"
             item["pivote"] = pivote
+        elif item["id"] in ICONOS:
+            escribir(SRC / "iconos" / f"{item['id']}.txt", ICONOS[item["id"]])
+            item["sprite"] = f"iconos/{item['id']}"
     tienda_path.write_text("[\n" + ",\n".join("  " + json.dumps(i, ensure_ascii=False) for i in tienda) + "\n]\n")
     print("Piezas provisionales generadas en", SRC.relative_to(RAIZ))
 

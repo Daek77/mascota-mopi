@@ -137,8 +137,9 @@ label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--tarjeta); border-top: 2px solid var(--tinta);
 }
 .nav a {
-  flex: 0 1 160px; text-align: center; padding: 10px; border-radius: 12px; text-decoration: none; font-weight: 800;
+  flex: 0 1 140px; text-align: center; padding: 10px 4px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 15px;
 }
+@media (max-width: 420px) { .nav { gap: 2px; padding-inline: 6px; } .nav a { font-size: 13px; } }
 .nav a[aria-current="page"] { background: var(--menta); color: #1d3b33; }
 
 /* ---------- avisos, diálogo, toast ---------- */
@@ -157,6 +158,29 @@ dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-t
 .evolucion-titulo { font: 700 24px "Pixelify Sans", sans-serif; margin: 0 0 10px; }
 .evolucion canvas { width: 192px; height: 192px; image-rendering: pixelated; animation: brillo 1.2s ease-in-out 3; }
 @keyframes brillo { 50% { transform: scale(1.12); filter: brightness(1.35); } }
+
+/* ---------- tienda y armario ---------- */
+.saldo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.saldo .cifra { font: 700 26px "Pixelify Sans", sans-serif; }
+.productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.producto {
+  display: grid; gap: 6px; text-align: left; background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--tinta);
+  border-radius: var(--radio); padding: 12px; box-shadow: var(--sombra); min-height: 0; cursor: pointer; font-weight: 400;
+}
+.producto:active { transform: translateY(2px); }
+.producto canvas { width: 72px; height: 72px; padding: 8px; image-rendering: pixelated; justify-self: center; background: var(--fondo); border-radius: 12px; }
+.producto .nombre { font-weight: 800; }
+.producto .precio { font: 700 18px "Pixelify Sans", sans-serif; }
+.producto .precio .ico { color: var(--moneda-osc); }
+.producto .estado { font-size: 13px; color: var(--suave); }
+.producto[data-estado="tiene"] { border-color: var(--menta-osc); }
+.producto[data-estado="bloqueado"], .producto[data-estado="caro"], .producto[data-estado="innecesario"] { opacity: .6; }
+.vista-previa { width: 192px; height: 192px; image-rendering: pixelated; display: block; margin: 0 auto 8px; background: #fffdf6; border: 2px solid var(--tinta); border-radius: 16px; }
+.huecos { display: grid; gap: 14px; margin-top: 16px; }
+.hueco-items { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.prenda { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; background: var(--tarjeta); color: var(--tinta); box-shadow: 0 3px 0 var(--tinta); }
+.prenda canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.prenda[aria-pressed="true"] { background: var(--menta); color: #1d3b33; }
 
 @media (max-width: 420px) { .tarjeta .cifra { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) {
