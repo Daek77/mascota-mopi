@@ -1,5 +1,5 @@
 # Publica la carpeta web/ en GitHub Pages cuando cambia en main.
-# Requisito (una vez): Settings → Pages → Source: "GitHub Actions".
+# Requisito (una vez): Settings → Pages → Source: "GitHub Actions" (hecho el 6-dic-2026).
 name: Publicar web
 on:
   push:
