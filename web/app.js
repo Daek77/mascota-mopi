@@ -1,6 +1,6 @@
 // Web de Mopi: pinta lo que devuelve la API. No calcula reglas del juego.
-import { api, ErrorApi } from './api.js';
-import { dibujar, dibujarObjeto } from './render.js';
+import { api, ErrorApi } from './api.js?v=__VERSION__';
+import { dibujar, dibujarObjeto } from './render.js?v=__VERSION__';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
