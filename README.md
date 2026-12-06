@@ -6,17 +6,38 @@
 
 - [x] Fase 0: configuración inicial (`config/`, `especies/provisional/`)
 - [x] Fase 1: motor + tests (`motor/`)
-- [ ] Fase 2: API (Cloudflare Worker + D1)
+- [x] Fase 2: API (Cloudflare Worker + D1) — código y tests; falta configurar Cloudflare
 - [ ] Fase 3: sprites provisionales
 - [ ] Fase 4: web (inicio + admin)
 - [ ] Fase 5: tienda + armario
 - [ ] Fase 6: lanzamiento
 
-## Tests
+## Tests y desarrollo local
 
 ```bash
-npm test        # Node 20+; sin dependencias
+npm install                 # solo instala wrangler (herramienta de Cloudflare)
+npm test                    # motor + API, con un SQLite local que imita D1 (Node 22+)
+
+# API en local con el runtime real de Cloudflare:
+printf 'PIN_EQUIPO=1111\nPIN_ADMIN=9999\n' > .dev.vars     # PINs de prueba, no se suben
+npx wrangler d1 migrations apply mascota-mopi --local
+npx wrangler dev            # http://localhost:8787/estado
 ```
+
+## API
+
+| Ruta | Quién | Qué hace |
+|---|---|---|
+| `GET /estado` | cualquiera | Estado calculado + catálogo + especie |
+| `GET /rol` | PIN | Dice si el PIN es de equipo o de admin |
+| `POST /accion` | PIN | `{tipo, datos, fecha?}` → valida, guarda y devuelve el estado nuevo |
+| `GET /eventos` | PIN admin | Historial bruto, para anular |
+
+Detalles que conviene conocer de `api/worker.js`:
+- **Doble gasto:** una acción solo se guarda si nadie ha escrito desde que se leyó (`insertarSiNadieEscribio`). Si alguien se adelanta, se recalcula y se vuelve a validar.
+- **Solo campos esperados:** `limpiarDatos` descarta cualquier campo extra, para que no se cuele texto libre (p. ej. nombres).
+- **El equipo siempre actúa "hoy";** solo el admin registra días pasados.
+- La semilla se carga sola la primera vez que se pide `/estado`.
 
 ## Cómo funciona el motor
 

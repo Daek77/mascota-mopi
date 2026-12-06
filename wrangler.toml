@@ -1,0 +1,16 @@
+# Configuración del Worker (API de Mopi).
+name = "mascota-mopi-api"
+main = "api/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Origen de la web en GitHub Pages (CORS). Sin barra final.
+ORIGEN_PERMITIDO = "https://daek77.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mascota-mopi"
+database_id = "PENDIENTE"          # se rellena al crear la base de datos en Cloudflare
+migrations_dir = "api/migrations"
+
+# Secretos (no van aquí): PIN_EQUIPO y PIN_ADMIN, se cargan desde GitHub Actions.

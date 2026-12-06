@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test motor/test/*.test.js"
+    "test": "node --test --no-warnings motor/test/*.test.js api/test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }
