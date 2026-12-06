@@ -24,7 +24,7 @@ jobs:
       - uses: actions/configure-pages@v5
       # Cambia __VERSION__ por el commit: así los móviles no se quedan con un app.js viejo en caché
       - name: Marcar la versión en los ficheros
-        run: sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" web/index.html web/app.js
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" web/index.html web/*.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

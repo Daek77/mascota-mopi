@@ -1,6 +1,7 @@
 // Web de Mopi: pinta lo que devuelve la API. No calcula reglas del juego.
 import { api, ErrorApi } from './api.js?v=__VERSION__';
 import { dibujar, dibujarObjeto, animar, PANTALLA } from './render.js?v=__VERSION__';
+import { TUTORIALES, pendientes, mostrarTutorial } from './tutoriales.js?v=__VERSION__';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -155,7 +156,7 @@ export function mensajeChat({ estado, mensaje_chat, nombre }) {
   let texto = mensaje_chat.replace(/\{(\w+)\}/g, (_, k) => valores[k] ?? '');
   const evo = ur && estado.evoluciones.find(e => e.fecha === ur.fecha);
   if (evo) texto += `\n✨ ¡${nombre} ha evolucionado a ${evo.nombre}!`;
-  if (m.salud !== 'sana') texto += `\n🤒 ${nombre} está ${m.salud === 'grave' ? 'grave' : 'enferma'}: hace falta medicina en la web.`;
+  if (m.salud !== 'sana') texto += `\n🤒 ${nombre} está ${m.salud === 'grave' ? 'grave' : 'enfermo'}: hace falta medicina en la web.`;
   return texto;
 }
 
@@ -196,7 +197,7 @@ async function vistaInicio(v) {
 
       <article class="tarjeta ${m.salud !== 'sana' ? 'alerta' : ''}">
         <div class="etiqueta">Salud</div>
-        <div class="cifra">${{ sana: 'Sana', enferma: 'Enferma', grave: 'Grave' }[m.salud]}</div>
+        <div class="cifra">${{ sana: 'Sano', enferma: 'Enfermo', grave: 'Grave' }[m.salud]}</div>
         ${m.salud === 'sana'
           ? `<p>${m.semanas_fallidas ? `${m.semanas_fallidas} semana sin cumplir: ¡cuidado!` : 'Todo en orden'}</p>`
           : `<p>Faltan ${m.dosis_pendientes} ${m.dosis_pendientes === 1 ? 'medicina' : 'medicinas'}</p>
@@ -216,7 +217,7 @@ async function vistaInicio(v) {
   animacion = animar($('lienzo'), m, especie, tienda);
   ajustarPantalla();
   $('lienzo').addEventListener('click', () => animacion?.tocar());
-  comprobarEvolucion();
+  if (avisosListos) comprobarEvolucion();
 }
 
 function vistaHistorial(v) {
@@ -235,7 +236,7 @@ function situacion(item) {
   const { estado } = datos;
   if (item.tipo === 'cosmetico' && estado.armario.includes(item.id)) return { clave: 'tiene', texto: 'En el armario' };
   if (item.nivel_minimo && estado.mascota.nivel < item.nivel_minimo) return { clave: 'bloqueado', texto: `Se desbloquea en el nivel ${item.nivel_minimo}` };
-  if (item.tipo === 'medicina' && estado.mascota.dosis_pendientes === 0) return { clave: 'innecesario', texto: 'Mopi está sana' };
+  if (item.tipo === 'medicina' && estado.mascota.dosis_pendientes === 0) return { clave: 'innecesario', texto: `${datos.nombre} está sano` };
   if (estado.economia.monedas < item.precio) return { clave: 'caro', texto: `Faltan ${item.precio - estado.economia.monedas} monedas` };
   return { clave: 'ok', texto: 'Disponible' };
 }
@@ -270,6 +271,8 @@ async function abrirProducto(item) {
 
 async function vistaTienda(v) {
   const { estado, tienda } = datos;
+  const nuevos = new Set(articulosNuevos());
+  marcarTiendaVista();
   const grupos = [
     ['Cuidados', tienda.filter(i => i.tipo !== 'cosmetico')],
     ['Ropa y accesorios', tienda.filter(i => i.tipo === 'cosmetico' && i.hueco !== 'fondo')],
@@ -283,6 +286,7 @@ async function vistaTienda(v) {
         const sit = situacion(it);
         return `<button class="producto" data-item="${esc(it.id)}" data-estado="${sit.clave}">
           <canvas width="32" height="32" data-icono="${esc(it.id)}"></canvas>
+          ${nuevos.has(it.id) ? '<span class="etiqueta-nuevo">Nuevo</span>' : ''}
           <span class="nombre">${esc(it.nombre)}</span>
           <span class="precio"><span class="ico">●</span> ${it.precio}</span>
           <span class="estado">${esc(sit.clave === 'ok' ? descripcion(it) : sit.texto)}</span>
@@ -291,6 +295,47 @@ async function vistaTienda(v) {
   v.querySelectorAll('[data-item]').forEach(b => b.addEventListener('click', () => abrirProducto(tienda.find(i => i.id === b.dataset.item))));
   await Promise.all([...v.querySelectorAll('[data-icono]')].map(c => dibujarObjeto(c, tienda.find(i => i.id === c.dataset.icono))));
 }
+
+// ---------- novedades de la tienda (regla del proyecto: avisar de artículos nuevos) ----------
+// Cada móvil recuerda qué artículos ha visto. La primera visita no avisa: el tutorial ya presenta la tienda.
+function articulosNuevos() {
+  const vistos = local.leer('mopi-tienda-vista');
+  if (!vistos) return [];
+  return datos.tienda.map(i => i.id).filter(id => !vistos.includes(id));
+}
+function marcarTiendaVista() {
+  local.guardar('mopi-tienda-vista', datos.tienda.map(i => i.id));
+  document.querySelector('.nav a[data-vista="tienda"]')?.classList.remove('novedad');
+}
+async function avisarNovedades() {
+  if (!local.leer('mopi-tienda-vista')) { marcarTiendaVista(); return; }
+  const nuevos = articulosNuevos();
+  document.querySelector('.nav a[data-vista="tienda"]')?.classList.toggle('novedad', nuevos.length > 0);
+  const avisados = local.leer('mopi-tienda-avisada') || [];
+  const sinAvisar = nuevos.filter(id => !avisados.includes(id));
+  if (!sinAvisar.length) return;
+  local.guardar('mopi-tienda-avisada', [...new Set([...avisados, ...sinAvisar])]);
+  const items = sinAvisar.map(id => datos.tienda.find(i => i.id === id));
+  const ver = await dialogo({
+    titulo: '¡Novedades en la tienda!',
+    html: `<p>${items.length === 1 ? 'Ha llegado algo nuevo' : `Han llegado ${items.length} cosas nuevas`} para ${esc(datos.nombre)}:</p>
+      <div class="novedades">${items.map(i => `<span><canvas width="32" height="32" data-nuevo="${esc(i.id)}"></canvas>${esc(i.nombre)}</span>`).join('')}</div>`,
+    ok: 'Ver la tienda', cancelar: 'Luego',
+    alAbrir: d => d.querySelectorAll('[data-nuevo]').forEach(c => dibujarObjeto(c, datos.tienda.find(i => i.id === c.dataset.nuevo))),
+  });
+  if (ver) location.hash = '#tienda';
+}
+
+// ---------- tutoriales (regla del proyecto: cada función nueva trae el suyo) ----------
+async function tutorialesPendientes() {
+  const vistos = local.leer('mopi-tutoriales') || [];
+  for (const t of pendientes(vistos)) {
+    await mostrarTutorial(t, datos);
+    vistos.push(t.id);
+    local.guardar('mopi-tutoriales', vistos);
+  }
+}
+$('ver-tutorial').addEventListener('click', () => { if (datos) mostrarTutorial(TUTORIALES[0], datos); });
 
 // ---------- armario ----------
 async function vistaArmario(v) {
@@ -532,7 +577,13 @@ async function iniciar() {
   }
   pintarCabecera();
   await mostrarVista();
+  // orden al entrar: tutoriales pendientes, novedades de la tienda y, por último, la evolución
+  await tutorialesPendientes();
+  await avisarNovedades();
+  avisosListos = true;
+  if (location.hash === '' || location.hash === '#inicio') comprobarEvolucion();
 }
+let avisosListos = false;
 
 window.addEventListener('hashchange', mostrarVista);
 // al volver a la pestaña, refresca los datos

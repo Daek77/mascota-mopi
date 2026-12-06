@@ -10,7 +10,10 @@
 - [x] Fase 3: sprites provisionales (`npm run sprites`, ver `docs/hoja_prueba.png`)
 - [x] Fase 4: web (inicio, historial, admin, modo sin conexión)
 - [x] Fase 5: tienda (con vista previa) + armario
+- [x] Extra: animación, tutorial de bienvenida y aviso de novedades de la tienda
 - [ ] Fase 6: lanzamiento
+
+Reglas para añadir cosas (tutoriales, artículos de la tienda…): ver [CLAUDE.md](CLAUDE.md).
 
 ## Tests y desarrollo local
 
