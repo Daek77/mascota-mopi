@@ -1,0 +1,13 @@
+[
+  { "id": "medicina",      "nombre": "Medicina",       "tipo": "medicina",   "precio": 8 },
+  { "id": "galleta",       "nombre": "Galleta",        "tipo": "consumible", "precio": 3,  "alegria": 1 },
+  { "id": "pelota",        "nombre": "Pelota",         "tipo": "consumible", "precio": 5,  "alegria": 2 },
+  { "id": "gorra",         "nombre": "Gorra",          "tipo": "cosmetico",  "precio": 15, "hueco": "cabeza" },
+  { "id": "gorro_navidad", "nombre": "Gorro navideño", "tipo": "cosmetico",  "precio": 20, "hueco": "cabeza" },
+  { "id": "gafas_sol",     "nombre": "Gafas de sol",   "tipo": "cosmetico",  "precio": 20, "hueco": "cara" },
+  { "id": "pajarita",      "nombre": "Pajarita",       "tipo": "cosmetico",  "precio": 15, "hueco": "cuello" },
+  { "id": "bufanda",       "nombre": "Bufanda",        "tipo": "cosmetico",  "precio": 20, "hueco": "cuello" },
+  { "id": "capa",          "nombre": "Capa",           "tipo": "cosmetico",  "precio": 40, "hueco": "espalda", "nivel_minimo": 7 },
+  { "id": "corona",        "nombre": "Corona",         "tipo": "cosmetico",  "precio": 60, "hueco": "cabeza",  "nivel_minimo": 11 },
+  { "id": "fondo_nieve",   "nombre": "Fondo nevado",   "tipo": "cosmetico",  "precio": 30, "hueco": "fondo" }
+]

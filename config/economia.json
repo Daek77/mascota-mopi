@@ -1,0 +1,29 @@
+{
+  "niveles": {
+    "a": 2,
+    "b": 1.6
+  },
+  "combo": {
+    "multiplicadores": [
+      1,
+      1.25,
+      1.5,
+      1.75,
+      2
+    ]
+  },
+  "objetivo": {
+    "ritmo_minimo_diario": 1,
+    "ritmo_por_defecto_diario": 2
+  },
+  "salud": {
+    "semanas_para_enfermar": 2,
+    "semanas_para_grave": 3,
+    "dosis_enferma": 1,
+    "dosis_grave": 2
+  },
+  "animo": {
+    "umbral_feliz": 1.0,
+    "umbral_normal": 0.6
+  }
+}

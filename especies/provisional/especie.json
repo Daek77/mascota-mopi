@@ -1,0 +1,12 @@
+{
+  "id": "provisional",
+  "nombre": "Provisional",
+  "etapas": [
+    { "nombre": "Huevo",   "nivel_minimo": 1,  "anclajes": { "cabeza": [16, 6],  "cara": [16, 15], "cuello": [16, 24], "espalda": [16, 18] } },
+    { "nombre": "Cría",    "nivel_minimo": 2,  "anclajes": { "cabeza": [16, 12], "cara": [16, 18], "cuello": [16, 24], "espalda": [16, 21] } },
+    { "nombre": "Peque",   "nivel_minimo": 4,  "anclajes": { "cabeza": [16, 9],  "cara": [16, 16], "cuello": [16, 23], "espalda": [16, 20] } },
+    { "nombre": "Joven",   "nivel_minimo": 7,  "anclajes": { "cabeza": [16, 7],  "cara": [16, 14], "cuello": [16, 21], "espalda": [16, 19] } },
+    { "nombre": "Adulto",  "nivel_minimo": 11, "anclajes": { "cabeza": [16, 5],  "cara": [16, 12], "cuello": [16, 20], "espalda": [16, 18] } },
+    { "nombre": "Leyenda", "nivel_minimo": 16, "anclajes": { "cabeza": [16, 4],  "cara": [16, 11], "cuello": [16, 19], "espalda": [16, 17] } }
+  ]
+}

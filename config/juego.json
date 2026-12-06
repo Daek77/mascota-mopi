@@ -1,0 +1,6 @@
+{
+  "nombre": "Mopi",
+  "inicio": "2026-12-07",
+  "especie": "provisional",
+  "mensaje_chat": "{emoji} Hoy: {mpos_dia} mPOS (+{monedas_dia} 🪙) · Semana {semana_mpos}/{semana_objetivo} · Reto {reto_progreso}/{reto_objetivo} · Combo x{multiplicador} · Nivel {nivel}"
+}

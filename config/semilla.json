@@ -1,0 +1,7 @@
+[
+  { "fecha": "2026-12-07", "tipo": "reto_crear", "rol": "sistema",
+    "datos": { "id": "reto90", "nombre": "Reto 90", "inicio": "2026-11-16", "fin": "2027-01-05", "objetivo": 90, "progreso_inicial": 40 } },
+  { "fecha": "2026-12-07", "tipo": "cierre", "rol": "sistema", "datos": { "fecha": "2026-12-25" } },
+  { "fecha": "2026-12-07", "tipo": "cierre", "rol": "sistema", "datos": { "fecha": "2027-01-01" } },
+  { "fecha": "2026-12-07", "tipo": "ajuste_monedas", "rol": "sistema", "datos": { "cuartos": 40, "motivo": "Bono de bienvenida" } }
+]

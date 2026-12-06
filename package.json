@@ -1,0 +1,8 @@
+{
+  "name": "mascota-mopi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test motor/test/*.test.js"
+  }
+}
