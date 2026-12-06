@@ -10,7 +10,7 @@ ORIGEN_PERMITIDO = "https://daek77.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "mascota-mopi"
-database_id = "PENDIENTE"          # se rellena al crear la base de datos en Cloudflare
+database_id = "095f0c3b-e0ee-418a-a1f5-e427ef8a5050"
 migrations_dir = "api/migrations"
 
 # Secretos (no van aquí): PIN_EQUIPO y PIN_ADMIN, se cargan desde GitHub Actions.
