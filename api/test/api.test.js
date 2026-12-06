@@ -50,7 +50,8 @@ test('GET /estado siembra la base de datos una sola vez', async () => {
 
 test('dos primeras visitas a la vez no duplican la semilla', async () => {
   const t = entorno();
-  await Promise.all([t.pedir('GET', '/estado'), t.pedir('GET', '/estado'), t.pedir('GET', '/estado')]);
+  const rs = await Promise.all([t.pedir('GET', '/estado'), t.pedir('GET', '/estado'), t.pedir('GET', '/estado')]);
+  assert.deepEqual(rs.map(r => r.status), [200, 200, 200]);
   assert.equal(t.contar(), 4);
 });
 
