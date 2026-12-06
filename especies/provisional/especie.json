@@ -2,11 +2,239 @@
   "id": "provisional",
   "nombre": "Provisional",
   "etapas": [
-    { "nombre": "Huevo",   "nivel_minimo": 1,  "anclajes": { "cabeza": [16, 6],  "cara": [16, 15], "cuello": [16, 24], "espalda": [16, 18] } },
-    { "nombre": "Cría",    "nivel_minimo": 2,  "anclajes": { "cabeza": [16, 12], "cara": [16, 18], "cuello": [16, 24], "espalda": [16, 21] } },
-    { "nombre": "Peque",   "nivel_minimo": 4,  "anclajes": { "cabeza": [16, 9],  "cara": [16, 16], "cuello": [16, 23], "espalda": [16, 20] } },
-    { "nombre": "Joven",   "nivel_minimo": 7,  "anclajes": { "cabeza": [16, 7],  "cara": [16, 14], "cuello": [16, 21], "espalda": [16, 19] } },
-    { "nombre": "Adulto",  "nivel_minimo": 11, "anclajes": { "cabeza": [16, 5],  "cara": [16, 12], "cuello": [16, 20], "espalda": [16, 18] } },
-    { "nombre": "Leyenda", "nivel_minimo": 16, "anclajes": { "cabeza": [16, 4],  "cara": [16, 11], "cuello": [16, 19], "espalda": [16, 17] } }
-  ]
+    {
+      "nombre": "Huevo",
+      "nivel_minimo": 1,
+      "anclajes": {
+        "cabeza": [
+          16,
+          12
+        ],
+        "cara": [
+          16,
+          22
+        ],
+        "cuello": [
+          16,
+          25
+        ],
+        "espalda": [
+          16,
+          20
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_0"
+    },
+    {
+      "nombre": "Cría",
+      "nivel_minimo": 2,
+      "anclajes": {
+        "cabeza": [
+          16,
+          17
+        ],
+        "cara": [
+          16,
+          22
+        ],
+        "cuello": [
+          16,
+          26
+        ],
+        "espalda": [
+          16,
+          21
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_1"
+    },
+    {
+      "nombre": "Peque",
+      "nivel_minimo": 4,
+      "anclajes": {
+        "cabeza": [
+          16,
+          14
+        ],
+        "cara": [
+          16,
+          21
+        ],
+        "cuello": [
+          16,
+          25
+        ],
+        "espalda": [
+          16,
+          19
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_2"
+    },
+    {
+      "nombre": "Joven",
+      "nivel_minimo": 7,
+      "anclajes": {
+        "cabeza": [
+          16,
+          12
+        ],
+        "cara": [
+          16,
+          20
+        ],
+        "cuello": [
+          16,
+          25
+        ],
+        "espalda": [
+          16,
+          17
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_3"
+    },
+    {
+      "nombre": "Adulto",
+      "nivel_minimo": 11,
+      "anclajes": {
+        "cabeza": [
+          16,
+          9
+        ],
+        "cara": [
+          16,
+          18
+        ],
+        "cuello": [
+          16,
+          24
+        ],
+        "espalda": [
+          16,
+          15
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_4"
+    },
+    {
+      "nombre": "Leyenda",
+      "nivel_minimo": 16,
+      "anclajes": {
+        "cabeza": [
+          16,
+          7
+        ],
+        "cara": [
+          16,
+          17
+        ],
+        "cuello": [
+          16,
+          24
+        ],
+        "espalda": [
+          16,
+          14
+        ],
+        "fondo": [
+          0,
+          0
+        ]
+      },
+      "sprite": "provisional/cuerpo_5"
+    }
+  ],
+  "caras": {
+    "feliz": {
+      "sprite": "provisional/cara_feliz",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
+    },
+    "normal": {
+      "sprite": "provisional/cara_normal",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
+    },
+    "triste": {
+      "sprite": "provisional/cara_triste",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
+    },
+    "enfermo": {
+      "sprite": "provisional/cara_enfermo",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
+    },
+    "grave": {
+      "sprite": "provisional/cara_grave",
+      "pivote": [
+        5,
+        1
+      ],
+      "anclaje": "cara"
+    }
+  },
+  "efectos": {
+    "enferma": [
+      {
+        "sprite": "provisional/efecto_gota",
+        "pivote": [
+          -6,
+          3
+        ],
+        "anclaje": "cara"
+      }
+    ],
+    "grave": [
+      {
+        "sprite": "provisional/efecto_hielo",
+        "pivote": [
+          5,
+          3
+        ],
+        "anclaje": "cabeza"
+      },
+      {
+        "sprite": "provisional/efecto_gota",
+        "pivote": [
+          -6,
+          3
+        ],
+        "anclaje": "cara"
+      }
+    ]
+  }
 }

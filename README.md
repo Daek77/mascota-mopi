@@ -7,7 +7,7 @@
 - [x] Fase 0: configuración inicial (`config/`, `especies/provisional/`)
 - [x] Fase 1: motor + tests (`motor/`)
 - [x] Fase 2: API (Cloudflare Worker + D1) — código y tests; falta configurar Cloudflare
-- [ ] Fase 3: sprites provisionales
+- [x] Fase 3: sprites provisionales (`npm run sprites`, ver `docs/hoja_prueba.png`)
 - [ ] Fase 4: web (inicio + admin)
 - [ ] Fase 5: tienda + armario
 - [ ] Fase 6: lanzamiento

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --no-warnings motor/test/*.test.js api/test/*.test.js"
+    "test": "node --test --no-warnings motor/test/*.test.js api/test/*.test.js",
+    "sprites": "python3 tools/build_sprites.py && python3 tools/hoja_prueba.py"
   },
   "devDependencies": {
     "wrangler": "^4.171.0"

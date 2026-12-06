@@ -293,6 +293,12 @@ Vistas por hash: `#inicio` (por defecto), `#tienda`, `#armario`, `#historial`, `
 - Las expresiones también son pequeñas y se colocan en el anclaje `cara` (o en uno propio, `expresion`).
 - Resultado: **un accesorio sirve para todas las etapas y especies.**
 
+### 8.3 bis Dónde se declara cada pieza (implementado)
+- `especies/<id>/especie.json`: por etapa `sprite` y `anclajes` (`cabeza`, `cara`, `cuello`, `espalda`, `fondo`); además `caras` (una por ánimo y estado de salud, con `pivote` y `anclaje`) y `efectos` (lista de sprites por estado de salud).
+- `config/tienda.json`: cada cosmético con `sprite` y `pivote`.
+- Regla de dibujo: cada pieza se pinta en `anclaje − pivote`, en el orden de capas de §8.2. El fondo y el cuerpo ocupan el lienzo entero (pivote y anclaje en 0,0).
+- `npm run sprites` regenera los PNG y `docs/hoja_prueba.png`, una hoja con todas las combinaciones para revisarlas a ojo. `motor/test/sprites.test.js` comprueba que no falta ningún sprite ni anclaje.
+
 ### 8.4 Piezas mínimas
 - 6 cuerpos (huevo + 5 etapas)
 - 5 expresiones (feliz, normal, triste, enfermo, grave) y una variante para el huevo
