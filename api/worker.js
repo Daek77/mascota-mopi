@@ -225,7 +225,8 @@ export default {
     const cors = cabecerasCors(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
-    const ahora = env.RELOJ ? env.RELOJ() : new Date();   // RELOJ solo existe en los tests
+    // RELOJ solo existe en los tests; FECHA_PRUEBA solo en .dev.vars para probar en local otro día
+    const ahora = env.RELOJ ? env.RELOJ() : env.FECHA_PRUEBA ? new Date(env.FECHA_PRUEBA) : new Date();
     const hoy = hoyMadrid(ahora), ahoraIso = ahora.toISOString();
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
 

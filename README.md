@@ -8,7 +8,7 @@
 - [x] Fase 1: motor + tests (`motor/`)
 - [x] Fase 2: API (Cloudflare Worker + D1) — código y tests; falta configurar Cloudflare
 - [x] Fase 3: sprites provisionales (`npm run sprites`, ver `docs/hoja_prueba.png`)
-- [ ] Fase 4: web (inicio + admin)
+- [x] Fase 4: web (inicio, historial, admin, modo sin conexión)
 - [ ] Fase 5: tienda + armario
 - [ ] Fase 6: lanzamiento
 
@@ -22,6 +22,8 @@ npm test                    # motor + API, con un SQLite local que imita D1 (Nod
 printf 'PIN_EQUIPO=1111\nPIN_ADMIN=9999\n' > .dev.vars     # PINs de prueba, no se suben
 npx wrangler d1 migrations apply mascota-mopi --local
 npx wrangler dev            # http://localhost:8787/estado
+(cd web && python3 -m http.server 8080)   # la web en http://localhost:8080 usa la API local
+# Para probar otro día, añade a .dev.vars: FECHA_PRUEBA=2026-12-16T20:00:00Z
 ```
 
 ## API

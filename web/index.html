@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8fe3cf">
+<title>Mopi</title>
+<link rel="icon" href="sprites/provisional/cuerpo_1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="sin-conexion" class="aviso" hidden></div>
+
+  <header class="barra">
+    <a href="#inicio" class="marca" id="nombre">Mopi</a>
+    <div class="chips">
+      <span class="chip" title="Nivel"><span class="ico">★</span> <b id="chip-nivel">1</b></span>
+      <span class="chip moneda" title="Monedas"><span class="ico">●</span> <b id="chip-monedas">0</b></span>
+    </div>
+  </header>
+
+  <main id="vista" class="vista" aria-live="polite">
+    <p class="cargando">Despertando a Mopi…</p>
+  </main>
+
+  <nav class="nav" aria-label="Secciones">
+    <a href="#inicio" data-vista="inicio">Mopi</a>
+    <a href="#historial" data-vista="historial">Historial</a>
+    <a href="#admin" data-vista="admin" id="nav-admin" hidden>Admin</a>
+  </nav>
+
+  <dialog id="dialogo">
+    <form method="dialog" id="dialogo-form">
+      <h2 id="dialogo-titulo"></h2>
+      <div id="dialogo-cuerpo"></div>
+      <div class="acciones">
+        <button value="cancelar" class="secundario" id="dialogo-cancelar">Cancelar</button>
+        <button value="ok" id="dialogo-ok">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="evolucion" class="evolucion" hidden>
+    <div class="evolucion-caja">
+      <p class="evolucion-titulo">¡Mopi ha evolucionado!</p>
+      <canvas id="evolucion-canvas" width="32" height="32"></canvas>
+      <p id="evolucion-texto"></p>
+      <button id="evolucion-ok">¡Genial!</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
