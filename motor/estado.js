@@ -52,7 +52,7 @@ export function calcularEstado(eventos, config, hoyStr) {
     alegriaHasta: -Infinity,
   };
   const historial = [], evoluciones = [], semanas = [];
-  let semana = null, etapa = 0, ultimoRegistro = null;
+  let semana = null, etapa = 0, ultimoRegistro = null, consumidosUltimo = [], bonusUltimo = 0;
 
   const sumarAlegria = (dia) => (n) => {
     let x = Math.max(s.alegriaHasta + 1, dia) - 1, cuenta = 0;
@@ -70,6 +70,8 @@ export function calcularEstado(eventos, config, hoyStr) {
     }
 
     // 3b. Acciones del día (antes del registro, que se hace al cierre)
+    let bonusDia = 0;                 // monedas extra por mPOS de hoy (galleta); no se acumula
+    const consumidosHoy = [];         // consumibles comprados hoy (para "una al día")
     for (const e of acciones.get(d) || []) {
       if (e.tipo === 'ajuste_monedas') {
         s.cuartos += e.datos.cuartos;
@@ -78,6 +80,8 @@ export function calcularEstado(eventos, config, hoyStr) {
         const item = buscarItem(config.tienda, e.datos.item);
         aplicarCompra(s, item, sumarAlegria(d));
         if (item) anotar(d, `Se compró: ${item.nombre} (−${item.precio} monedas)`);
+        if (item?.tipo === 'consumible') consumidosHoy.push(item.id);
+        if (item?.bonus_monedas) bonusDia = Math.max(bonusDia, item.bonus_monedas);
       } else if (e.tipo === 'equipar') {
         const antes = s.equipado[e.datos.hueco];
         aplicarEquipar(s, e.datos, config.tienda);
@@ -89,12 +93,17 @@ export function calcularEstado(eventos, config, hoyStr) {
       }
     }
 
+    consumidosUltimo = consumidosHoy; bonusUltimo = bonusDia;
+
     // 3c. Registro del día
     if (registros.has(d)) {
-      const n = registros.get(d), ganados = n * semana.cuartosPorMpos;
+      const n = registros.get(d);
+      const extra = n * Math.round(bonusDia * 4);           // bonus de la galleta, en cuartos
+      const ganados = n * semana.cuartosPorMpos + extra;
       s.xp += n; s.cuartos += ganados; semana.mpos += n;
-      ultimoRegistro = { fecha: aFecha(d), mpos: n, monedas: ganados / 4 };
-      anotar(d, `${n === 1 ? "Se registró" : "Se registraron"} ${n} mPOS (+${ganados / 4} ${ganados === 4 ? "moneda" : "monedas"})`);
+      ultimoRegistro = { fecha: aFecha(d), mpos: n, monedas: ganados / 4, bonus: extra / 4 };
+      anotar(d, `${n === 1 ? "Se registró" : "Se registraron"} ${n} mPOS (+${ganados / 4} ${ganados === 4 ? "moneda" : "monedas"}`
+        + `${extra ? `, ${extra / 4} por la galleta` : ''})`);
       const nueva = etapaDe(nivelDe(s.xp, eco.niveles).nivel, config.especie);
       if (nueva > etapa) {
         etapa = nueva;
@@ -163,6 +172,8 @@ export function calcularEstado(eventos, config, hoyStr) {
     },
     retos, cierres: [...cerrados].sort((a, b) => a - b).map(aFecha),
     armario: s.armario,
+    hoy_consumidos: consumidosUltimo,          // consumibles comprados hoy
+    hoy_bonus_monedas: bonusUltimo,            // monedas extra por mPOS de hoy (galleta)
     semanas,
     evoluciones,
     historial: historial.reverse(),

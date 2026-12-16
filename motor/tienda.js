@@ -48,6 +48,7 @@ export function validarAccion(accion, rol, estado, config, hoy) {
     if (item.nivel_minimo && estado.mascota.nivel < item.nivel_minimo) return `Se desbloquea en el nivel ${item.nivel_minimo}`;
     if (item.tipo === 'cosmetico' && estado.armario.includes(item.id)) return 'Ya está en el armario';
     if (item.tipo === 'medicina' && estado.mascota.dosis_pendientes === 0) return 'La mascota no está enferma';
+    if (item.una_al_dia && estado.hoy_consumidos?.includes(item.id)) return `Hoy ya se ha comprado: ${item.nombre.toLowerCase()} (una al día)`;
     if (Math.floor(estado.economia.cuartos / 4) < item.precio) return 'No hay monedas suficientes';
     return null;
   }

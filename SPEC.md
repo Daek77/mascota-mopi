@@ -147,7 +147,7 @@ si no          → triste
 | Tipo | Comportamiento |
 |---|---|
 | `medicina` | Solo si está enferma. Se aplica al instante (−1 dosis). |
-| `consumible` | Comida o juguete. Se aplica al instante (+N días de alegría). Se puede repetir. |
+| `consumible` | Comida o juguete. Se aplica al instante (+N días de alegría). Se puede repetir, salvo los marcados `una_al_dia`. Con `bonus_monedas`, los mPOS de ese día dan esas monedas extra cada uno, sumadas al combo (la galleta: +1, una al día). El bonus no se acumula y vale aunque se compre después del registro. |
 | `cosmetico` | Se compra una vez y pasa al armario. Ocupa un hueco: `cabeza`, `cara`, `cuello`, `traje`, `espalda`, `fondo`. |
 
 - Equipar o quitar un cosmético es gratis; solo uno por hueco.

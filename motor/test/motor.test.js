@@ -227,6 +227,41 @@ test('extra: un traje se compra y se pone en su hueco', () => {
   assert.match(j.validar({ tipo: 'equipar', datos: { hueco: 'cabeza', item: 'chaleco_azul' } }, 'equipo', '2026-12-08'), /hueco/);
 });
 
+test('galleta: +1 moneda por mPOS ese día, encima del combo', () => {
+  const j = juego({ conReto: false });
+  j.compra(LUNES[0], 'galleta');                 // 10 - 3 = 7
+  j.registro(LUNES[0], 4);                       // 4 × (1 + 1) = 8
+  j.registro('2026-12-08', 4);                   // al día siguiente ya no hay bonus: 4
+  const e = j.estado('2026-12-08');
+  assert.equal(e.economia.monedas, 7 + 8 + 4);
+  assert.equal(j.estado(LUNES[0]).ultimo_registro.bonus, 4);
+});
+
+test('galleta: comprada después del registro también cuenta (se recalcula)', () => {
+  const j = juego({ conReto: false });
+  j.registro(LUNES[0], 4);
+  j.compra(LUNES[0], 'galleta');
+  assert.equal(j.estado(LUNES[0]).economia.monedas, 10 - 3 + 8);
+});
+
+test('galleta: con combo x1,25 el bonus se suma (4 × 2,25 = 9)', () => {
+  const j = juego({ conReto: false });
+  j.registro(LUNES[0], 14);                      // semana cumplida -> combo 1
+  j.compra(LUNES[1], 'galleta');
+  j.registro(LUNES[1], 4);
+  const e = j.estado(LUNES[1]);
+  assert.equal(e.economia.cuartos, 40 + 14 * 4 - 12 + 4 * 9);
+});
+
+test('galleta: solo una al día; al día siguiente se puede otra', () => {
+  const j = juego();
+  j.compra('2026-12-07', 'galleta');
+  assert.match(j.validar({ tipo: 'compra', datos: { item: 'galleta' } }, 'equipo', '2026-12-07'), /una al día/);
+  j.registro('2026-12-07', 3);
+  assert.equal(j.validar({ tipo: 'compra', datos: { item: 'galleta' } }, 'equipo', '2026-12-08'), null);
+  assert.equal(j.validar({ tipo: 'compra', datos: { item: 'pelota' } }, 'equipo', '2026-12-07'), null);
+});
+
 // ---------- Permisos ----------
 
 test('extra: el PIN del equipo no puede registrar días', () => {

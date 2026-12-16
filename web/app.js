@@ -155,6 +155,7 @@ export function mensajeChat({ estado, mensaje_chat, nombre }) {
   };
   let texto = mensaje_chat.replace(/\{(\w+)\}/g, (_, k) => valores[k] ?? '');
   const evo = ur && estado.evoluciones.find(e => e.fecha === ur.fecha);
+  if (ur?.bonus) texto += `\n🍪 La galleta ha dado ${num(ur.bonus)} monedas extra`;
   if (evo) texto += `\n✨ ¡${nombre} ha evolucionado a ${evo.nombre}!`;
   if (m.salud !== 'sana') texto += `\n🤒 ${nombre} está ${m.salud === 'grave' ? 'grave' : 'enfermo'}: hace falta medicina en la web.`;
   return texto;
@@ -192,7 +193,7 @@ async function vistaInicio(v) {
         <div class="etiqueta">Combo</div>
         <div class="cifra">x${num(eco.multiplicador)}</div>
         <div class="puntos" aria-label="Nivel de combo ${eco.combo} de ${maxCombo}">${Array.from({ length: maxCombo }, (_, i) => `<i class="${i < eco.combo ? 'on' : ''}"></i>`).join('')}</div>
-        <p>Monedas por mPOS</p>
+        <p>${estado.hoy_bonus_monedas ? `Hoy +${num(estado.hoy_bonus_monedas)} por la galleta 🍪` : 'Monedas por mPOS'}</p>
       </article>
 
       <article class="tarjeta ${m.salud !== 'sana' ? 'alerta' : ''}">
@@ -237,13 +238,19 @@ function situacion(item) {
   if (item.tipo === 'cosmetico' && estado.armario.includes(item.id)) return { clave: 'tiene', texto: 'En el armario' };
   if (item.nivel_minimo && estado.mascota.nivel < item.nivel_minimo) return { clave: 'bloqueado', texto: `Se desbloquea en el nivel ${item.nivel_minimo}` };
   if (item.tipo === 'medicina' && estado.mascota.dosis_pendientes === 0) return { clave: 'innecesario', texto: `${datos.nombre} está sano` };
+  if (item.una_al_dia && estado.hoy_consumidos?.includes(item.id)) return { clave: 'innecesario', texto: 'Ya se ha comido una hoy' };
   if (estado.economia.monedas < item.precio) return { clave: 'caro', texto: `Faltan ${item.precio - estado.economia.monedas} monedas` };
   return { clave: 'ok', texto: 'Disponible' };
 }
 
 function descripcion(item) {
   if (item.tipo === 'medicina') return 'Cura una dosis';
-  if (item.tipo === 'consumible') return `+${item.alegria} ${item.alegria === 1 ? 'día' : 'días'} de alegría`;
+  if (item.tipo === 'consumible') {
+    const partes = [`+${item.alegria} ${item.alegria === 1 ? 'día' : 'días'} de alegría`];
+    if (item.bonus_monedas) partes.push(`+${num(item.bonus_monedas)} ${item.bonus_monedas === 1 ? 'moneda' : 'monedas'} por cada mPOS de hoy`);
+    if (item.una_al_dia) partes.push('una al día');
+    return partes.join(' · ');
+  }
   return NOMBRE_HUECO[item.hueco];
 }
 

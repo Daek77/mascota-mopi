@@ -37,7 +37,7 @@ export const TUTORIALES = [
       },
       {
         titulo: () => 'Tienda y armario',
-        texto: () => 'Con las monedas podéis comprarme comida y juguetes (me alegran) y ropa para el armario. Antes de comprar ropa veréis cómo me queda. Para comprar hace falta el PIN del equipo.',
+        texto: () => 'Con las monedas podéis comprarme comida y juguetes (me alegran) y ropa para el armario. La galleta, además, da una moneda extra por cada mPOS de ese día. Para comprar hace falta el PIN del equipo.',
         dibujo: mopi(3, { equipado: { ...SIN_ROPA, cabeza: 'gorra', cara: 'gafas_sol', cuello: 'pajarita' } }),
       },
       {
@@ -59,6 +59,19 @@ export const TUTORIALES = [
         titulo: () => 'Más gorros y fondos',
         texto: () => 'También han llegado gorros nuevos (de fiesta, de lana, vaquero, de copa y un casco vikingo) y fondos de parque, playa, noche y espacio. Los encontrarás en la tienda, ordenados por tipo.',
         dibujo: mopi(4, { equipado: { ...SIN_ROPA, cabeza: 'sombrero_vaquero', traje: 'camiseta_rayas', fondo: 'fondo_playa' } }),
+      },
+    ],
+  },
+  {
+    id: 'galleta-bonus',
+    pasos: [
+      {
+        titulo: () => 'La galleta da monedas',
+        texto: ({ tienda }) => {
+          const g = tienda.find(i => i.id === 'galleta');
+          return `Ahora la galleta, además de alegrarme, da +${g?.bonus_monedas ?? 1} moneda extra por cada mPOS de ese día, sumada al combo. Cuesta ${g?.precio ?? 3} monedas y solo se puede comprar una al día: compensa los días que hagamos 3 mPOS o más.`;
+        },
+        dibujo: { tipo: 'objeto', id: 'galleta' },
       },
     ],
   },
