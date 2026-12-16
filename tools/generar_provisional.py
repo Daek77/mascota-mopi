@@ -171,6 +171,9 @@ def traje(patron, g_cuerpo, mascara, anc, etapa):
     if etapa >= 4:
         der -= 3                          # sin la colita
     zona = [(x, y) for (x, y) in mascara if arriba <= y <= abajo and izq <= x <= der]
+    # escote: hueco alrededor de la boca (filas cara+2 y cara+3) para que siempre se vea
+    boca = anc["cara"][1] + 2
+    zona = [(x, y) for (x, y) in zona if not (boca <= y <= boca + 1 and abs(x + 0.5 - CX) <= 3.5)]
     for (x, y) in zona:
         if g_cuerpo[y][x] == "k":
             if patron(x, y, 0.5, RADIO_X[etapa]) != "." or abs(x + 0.5 - CX) <= RADIO_X[etapa]:

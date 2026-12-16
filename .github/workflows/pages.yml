@@ -4,7 +4,7 @@ name: Publicar web
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'sprites/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      # Los dibujos se pueden editar como texto (sprites/src/*.txt) desde github.com: aquí se convierten a PNG
+      - name: Generar los PNG de los sprites
+        run: |
+          pip install --quiet pillow
+          python3 tools/build_sprites.py
       # Cambia __VERSION__ por el commit: así los móviles no se quedan con un app.js viejo en caché
       - name: Marcar la versión en los ficheros
         run: sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" web/index.html web/*.js

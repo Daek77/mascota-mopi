@@ -59,3 +59,23 @@ Detalles que conviene conocer de `api/worker.js`:
 Como el estado se recalcula siempre desde cero, **corregir un día pasado actualiza todo** de forma coherente.
 
 `validarAccion(...)` en `motor/tienda.js` comprueba una acción antes de guardarla (permisos, saldo, nivel, etc.). La usará la API.
+
+## Dibujar o retocar a Mopi tú mismo
+
+Cada dibujo es un fichero de texto en `sprites/src/`: una letra por píxel, según los colores de
+`sprites/paleta.json` (`.` = transparente). Hay dos formas de cambiarlos:
+
+1. **Retocar un dibujo a mano** (un gorro, una cara, un fondo): edita su `.txt` (también desde github.com,
+   con el lápiz). Al guardar en `main`, GitHub genera los PNG y publica la web.
+2. **Cambiar un traje** (`sprites/src/trajes/<traje>_0.txt` … `_5.txt`, uno por etapa): no los edites a mano,
+   porque se generan. Cambia su función en `tools/generar_provisional.py` (por ejemplo `_chaleco`): recibe
+   cada píxel (`x`, `y`, la altura relativa `f` de 0 a 1 y el medio ancho `rx` del cuerpo) y devuelve una
+   letra de color o `.` para dejar ver el cuerpo. Luego, en tu ordenador:
+
+   ```bash
+   python3 tools/generar_provisional.py   # reescribe los .txt generados (trajes, cuerpos, accesorios)
+   npm run sprites                        # PNG + docs/hoja_prueba.png para revisarlo
+   ```
+
+`generar_provisional.py` reescribe todas las piezas que genera: si retocas a mano alguna de ellas, quítala del
+script o tus cambios se perderán la próxima vez que se ejecute.
