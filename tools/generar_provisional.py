@@ -118,16 +118,21 @@ def fondo_nieve():
 # ---- trajes: se recortan a la forma del cuerpo de cada etapa ----
 # Cada patrón recibe (x, y, fila relativa 0..1 desde arriba del traje) y devuelve un color o "." (se ve el cuerpo).
 
-def _chaleco(x, y, f):
+def _chaleco(x, y, f, rx):
+    """Chaleco de trabajo: azul, cerrado con cremallera y sin mangas (los bracitos quedan fuera)."""
     d = abs(x + 0.5 - CX)
-    if d <= 1.5:
-        return "."                        # abierto por delante
-    return "i" if d <= 2.5 else "n"       # ribete claro junto a la abertura
+    if d > rx - 0.5:
+        return "."                        # sin mangas
+    if x == 15 and y % 2 == 0:
+        return "i"                        # cremallera
+    if 0.15 <= f <= 0.3 and 5 <= d <= 6.5 and x > CX:
+        return "i"                        # bolsillo en el pecho
+    return "n"
 
-def _rayas(x, y, f):
+def _rayas(x, y, f, rx):
     return "n" if y % 2 == 0 else "w"
 
-def _sudadera(x, y, f):
+def _sudadera(x, y, f, rx):
     d = abs(x + 0.5 - CX)
     if f < 0.25 and d in (1.5,) :
         return "w"                        # cordones
@@ -135,12 +140,12 @@ def _sudadera(x, y, f):
         return "R"                        # bolsillo
     return "r"
 
-def _jersey(x, y, f):
+def _jersey(x, y, f, rx):
     if 0.35 <= f <= 0.6:
         return "w" if (x + y) % 2 == 0 else "r"   # franja navideña
     return "g"
 
-def _heroe(x, y, f):
+def _heroe(x, y, f, rx):
     d = abs(x + 0.5 - CX)
     if f > 0.75:
         return "Y"                        # cinturón
@@ -150,6 +155,9 @@ def _heroe(x, y, f):
 
 TRAJES = {"chaleco_azul": _chaleco, "camiseta_rayas": _rayas, "sudadera": _sudadera,
           "jersey_navideno": _jersey, "traje_heroe": _heroe}
+
+
+RADIO_X = {0: 6.3, 1: 7, 2: 8.5, 3: 9.5, 4: 10.5, 5: 11.5}   # medio ancho del cuerpo en cada etapa
 
 
 def traje(patron, g_cuerpo, mascara, anc, etapa):
@@ -165,9 +173,10 @@ def traje(patron, g_cuerpo, mascara, anc, etapa):
     zona = [(x, y) for (x, y) in mascara if arriba <= y <= abajo and izq <= x <= der]
     for (x, y) in zona:
         if g_cuerpo[y][x] == "k":
-            g[y][x] = "k"                 # se mantiene el contorno
+            if patron(x, y, 0.5, RADIO_X[etapa]) != "." or abs(x + 0.5 - CX) <= RADIO_X[etapa]:
+                g[y][x] = "k"             # se mantiene el contorno
         else:
-            c = patron(x, y, (y - arriba) / max(1, abajo - arriba))
+            c = patron(x, y, (y - arriba) / max(1, abajo - arriba), RADIO_X[etapa])
             if c != ".":
                 g[y][x] = c
     return g
