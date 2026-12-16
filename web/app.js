@@ -229,7 +229,7 @@ function vistaHistorial(v) {
 }
 
 // ---------- tienda ----------
-const NOMBRE_HUECO = { cabeza: 'Cabeza', cara: 'Cara', cuello: 'Cuello', espalda: 'Espalda', fondo: 'Fondo' };
+const NOMBRE_HUECO = { cabeza: 'Cabeza', cara: 'Cara', cuello: 'Cuello', traje: 'Traje', espalda: 'Espalda', fondo: 'Fondo' };
 
 /** Situación de un objeto para el equipo: se puede comprar o por qué no. */
 function situacion(item) {
@@ -275,7 +275,9 @@ async function vistaTienda(v) {
   marcarTiendaVista();
   const grupos = [
     ['Cuidados', tienda.filter(i => i.tipo !== 'cosmetico')],
-    ['Ropa y accesorios', tienda.filter(i => i.tipo === 'cosmetico' && i.hueco !== 'fondo')],
+    ['Gorros y sombreros', tienda.filter(i => i.hueco === 'cabeza')],
+    ['Trajes', tienda.filter(i => i.hueco === 'traje')],
+    ['Complementos', tienda.filter(i => ['cara', 'cuello', 'espalda'].includes(i.hueco))],
     ['Fondos', tienda.filter(i => i.hueco === 'fondo')],
   ].filter(([, items]) => items.length);
   v.innerHTML = `
@@ -315,11 +317,13 @@ async function avisarNovedades() {
   const sinAvisar = nuevos.filter(id => !avisados.includes(id));
   if (!sinAvisar.length) return;
   local.guardar('mopi-tienda-avisada', [...new Set([...avisados, ...sinAvisar])]);
-  const items = sinAvisar.map(id => datos.tienda.find(i => i.id === id));
+  const items = sinAvisar.map(id => datos.tienda.find(i => i.id === id)).filter(Boolean);
+  const visibles = items.slice(0, 8), resto = items.length - visibles.length;
   const ver = await dialogo({
     titulo: '¡Novedades en la tienda!',
     html: `<p>${items.length === 1 ? 'Ha llegado algo nuevo' : `Han llegado ${items.length} cosas nuevas`} para ${esc(datos.nombre)}:</p>
-      <div class="novedades">${items.map(i => `<span><canvas width="32" height="32" data-nuevo="${esc(i.id)}"></canvas>${esc(i.nombre)}</span>`).join('')}</div>`,
+      <div class="novedades">${visibles.map(i => `<span><canvas width="32" height="32" data-nuevo="${esc(i.id)}"></canvas>${esc(i.nombre)}</span>`).join('')}</div>
+      ${resto > 0 ? `<p style="text-align:center">…y ${resto} más.</p>` : ''}`,
     ok: 'Ver la tienda', cancelar: 'Luego',
     alAbrir: d => d.querySelectorAll('[data-nuevo]').forEach(c => dibujarObjeto(c, datos.tienda.find(i => i.id === c.dataset.nuevo))),
   });
@@ -329,6 +333,12 @@ async function avisarNovedades() {
 // ---------- tutoriales (regla del proyecto: cada función nueva trae el suyo) ----------
 async function tutorialesPendientes() {
   const vistos = local.leer('mopi-tutoriales') || [];
+  // primera visita: la bienvenida ya lo explica todo, los tutoriales de novedades anteriores se dan por vistos
+  if (!vistos.includes('bienvenida')) {
+    await mostrarTutorial(TUTORIALES[0], datos);
+    local.guardar('mopi-tutoriales', TUTORIALES.map(t => t.id));
+    return;
+  }
   for (const t of pendientes(vistos)) {
     await mostrarTutorial(t, datos);
     vistos.push(t.id);

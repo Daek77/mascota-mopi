@@ -9,6 +9,8 @@ Lee `SPEC.md` antes de cambiar nada. Resumen de cómo está montado: `README.md`
 2. **Los artículos nuevos de la tienda se anuncian solos.** Basta con añadirlos a `config/tienda.json`
    (con su sprite): la web los detecta, avisa al entrar y los marca como "Nuevo". No borres ni
    renombres el `id` de un artículo existente: el armario y el historial lo usan.
+   Ojo: cambiar el `precio` de un artículo recalcula también las compras pasadas.
+   Los trajes (hueco `traje`) se generan por etapa en `tools/generar_provisional.py` (`TRAJES`).
 3. **Sin nombres de personas ni de la empresa** en código, datos, textos o commits.
 4. Las reglas del juego viven en `motor/` (JS puro, con tests). La web y la API no deciden reglas.
 5. Todo cambio pasa `npm test`. Las reglas nuevas llevan casos de test.

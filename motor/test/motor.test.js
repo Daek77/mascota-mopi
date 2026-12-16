@@ -216,6 +216,17 @@ test('25. con 80 de XP: nivel 11, Adulto, y la corona se desbloquea', () => {
   assert.equal(j2.validar({ tipo: 'compra', datos: { item: 'corona' } }, 'equipo', '2026-12-07'), 'Se desbloquea en el nivel 11');
 });
 
+test('extra: un traje se compra y se pone en su hueco', () => {
+  const j = juego();
+  j.registro('2026-12-07', 20);
+  j.compra('2026-12-08', 'chaleco_azul');
+  j.add('2026-12-08', 'equipar', { hueco: 'traje', item: 'chaleco_azul' }, 'equipo');
+  const e = j.estado('2026-12-08');
+  assert.equal(e.mascota.equipado.traje, 'chaleco_azul');
+  assert.equal(e.economia.monedas, 10 + 20 - 25);
+  assert.match(j.validar({ tipo: 'equipar', datos: { hueco: 'cabeza', item: 'chaleco_azul' } }, 'equipo', '2026-12-08'), /hueco/);
+});
+
 // ---------- Permisos ----------
 
 test('extra: el PIN del equipo no puede registrar días', () => {

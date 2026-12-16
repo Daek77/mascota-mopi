@@ -2,7 +2,7 @@
 
 import { darMedicina } from './salud.js';
 
-export const HUECOS = ['cabeza', 'cara', 'cuello', 'espalda', 'fondo'];
+export const HUECOS = ['cabeza', 'cara', 'cuello', 'traje', 'espalda', 'fondo'];
 
 export function buscarItem(tienda, id) {
   return tienda.find(i => i.id === id) || null;

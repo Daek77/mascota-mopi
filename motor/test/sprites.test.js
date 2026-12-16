@@ -27,7 +27,9 @@ test('hay cara para cada ánimo y estado de salud, con su sprite', () => {
 test('cada cosmético tiene hueco válido, sprite y pivote', () => {
   for (const it of tienda.filter(i => i.tipo === 'cosmetico')) {
     assert.ok(HUECOS.includes(it.hueco), `${it.id}: hueco ${it.hueco}`);
-    assert.ok(existe(it.sprite), `${it.id}: falta ${it.sprite}`);
+    const nombres = it.por_etapa ? especie.etapas.map((_, i) => `${it.sprite}_${i}`) : [it.sprite];
+    for (const n of nombres) assert.ok(existe(n), `${it.id}: falta ${n}`);
+    if (it.icono) assert.ok(existe(it.icono), `${it.id}: falta ${it.icono}`);
     assert.equal(it.pivote.length, 2, `${it.id}: pivote`);
   }
 });

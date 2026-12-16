@@ -3,7 +3,7 @@
 // Siempre se pueden saltar con el botón de arriba.
 import { dibujar, dibujarObjeto } from './render.js?v=__VERSION__';
 
-const SIN_ROPA = { cabeza: null, cara: null, cuello: null, espalda: null, fondo: null };
+const SIN_ROPA = { cabeza: null, cara: null, cuello: null, traje: null, espalda: null, fondo: null };
 const mopi = (etapa, extra = {}) => ({ tipo: 'mopi', mascota: { etapa, expresion: 'feliz', animo: 'feliz', salud: 'sana', equipado: SIN_ROPA, ...extra } });
 
 /**
@@ -44,6 +44,21 @@ export const TUTORIALES = [
         titulo: () => 'Cada día, un parte',
         texto: ({ nombre }) => `Al cerrar se apuntan los mPOS del día y por la mañana veréis cómo estoy. Seguid escribiendo "+1mpos" en el chat como siempre. ¡Y tocadme en la pantalla para saludarme! Este tutorial se puede volver a ver con el botón «?» de arriba.`,
         dibujo: mopi(5, { equipado: { ...SIN_ROPA, cuello: 'bufanda', fondo: 'fondo_nieve' } }),
+      },
+    ],
+  },
+  {
+    id: 'trajes',
+    pasos: [
+      {
+        titulo: () => '¡Novedad: trajes!',
+        texto: ({ nombre }) => `Ahora ${nombre} puede llevar trajes, como un chaleco azul o un jersey navideño. Se adaptan a su tamaño en cada etapa, así que le seguirán valiendo cuando evolucione.`,
+        dibujo: mopi(3, { equipado: { ...SIN_ROPA, traje: 'chaleco_azul' } }),
+      },
+      {
+        titulo: () => 'Más gorros y fondos',
+        texto: () => 'También han llegado gorros nuevos (de fiesta, de lana, vaquero, de copa y un casco vikingo) y fondos de parque, playa, noche y espacio. Los encontrarás en la tienda, ordenados por tipo.',
+        dibujo: mopi(4, { equipado: { ...SIN_ROPA, cabeza: 'sombrero_vaquero', traje: 'camiseta_rayas', fondo: 'fondo_playa' } }),
       },
     ],
   },

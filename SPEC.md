@@ -148,7 +148,7 @@ si no          → triste
 |---|---|
 | `medicina` | Solo si está enferma. Se aplica al instante (−1 dosis). |
 | `consumible` | Comida o juguete. Se aplica al instante (+N días de alegría). Se puede repetir. |
-| `cosmetico` | Se compra una vez y pasa al armario. Ocupa un hueco: `cabeza`, `cara`, `cuello`, `espalda`, `fondo`. |
+| `cosmetico` | Se compra una vez y pasa al armario. Ocupa un hueco: `cabeza`, `cara`, `cuello`, `traje`, `espalda`, `fondo`. |
 
 - Equipar o quitar un cosmético es gratis; solo uno por hueco.
 - Un objeto puede tener `nivel_minimo`, y entonces aparece bloqueado hasta alcanzarlo.
@@ -284,7 +284,7 @@ Vistas por hash: `#inicio` (por defecto), `#tienda`, `#armario`, `#historial`, `
 
 ### 8.2 Capas (orden de dibujo)
 ```
-0 fondo → 1 espalda → 2 cuerpo (por etapa) → 3 expresión → 4 cuello → 5 cara → 6 cabeza → 7 efecto de salud
+0 fondo → 1 espalda → 2 cuerpo (por etapa) → 3 traje (por etapa) → 4 expresión → 5 cuello → 6 cara → 7 cabeza → 8 efecto de salud
 ```
 
 ### 8.3 Anclajes
@@ -295,7 +295,7 @@ Vistas por hash: `#inicio` (por defecto), `#tienda`, `#armario`, `#historial`, `
 
 ### 8.3 bis Dónde se declara cada pieza (implementado)
 - `especies/<id>/especie.json`: por etapa `sprite` y `anclajes` (`cabeza`, `cara`, `cuello`, `espalda`, `fondo`); además `caras` (una por ánimo y estado de salud, con `pivote` y `anclaje`) y `efectos` (lista de sprites por estado de salud).
-- `config/tienda.json`: cada cosmético con `sprite` y `pivote`.
+- `config/tienda.json`: cada cosmético con `sprite` y `pivote`. Los trajes llevan `"por_etapa": true` (un sprite por etapa, `sprite_0` … `sprite_5`, recortado a la forma del cuerpo) e `icono` para la tienda.
 - Regla de dibujo: cada pieza se pinta en `anclaje − pivote`, en el orden de capas de §8.2. El fondo y el cuerpo ocupan el lienzo entero (pivote y anclaje en 0,0).
 - `npm run sprites` regenera los PNG y `docs/hoja_prueba.png`, una hoja con todas las combinaciones para revisarlas a ojo. `motor/test/sprites.test.js` comprueba que no falta ningún sprite ni anclaje.
 

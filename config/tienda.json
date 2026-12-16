@@ -9,5 +9,19 @@
   {"id": "bufanda", "nombre": "Bufanda", "tipo": "cosmetico", "precio": 20, "hueco": "cuello", "sprite": "accesorios/bufanda", "pivote": [7, 1]},
   {"id": "capa", "nombre": "Capa", "tipo": "cosmetico", "precio": 40, "hueco": "espalda", "nivel_minimo": 7, "sprite": "accesorios/capa", "pivote": [13, 0]},
   {"id": "corona", "nombre": "Corona", "tipo": "cosmetico", "precio": 60, "hueco": "cabeza", "nivel_minimo": 11, "sprite": "accesorios/corona", "pivote": [5, 4]},
-  {"id": "fondo_nieve", "nombre": "Fondo nevado", "tipo": "cosmetico", "precio": 30, "hueco": "fondo", "sprite": "accesorios/fondo_nieve", "pivote": [0, 0]}
+  {"id": "fondo_nieve", "nombre": "Fondo nevado", "tipo": "cosmetico", "precio": 30, "hueco": "fondo", "sprite": "accesorios/fondo_nieve", "pivote": [0, 0]},
+  {"id": "gorro_fiesta", "nombre": "Gorro de fiesta", "tipo": "cosmetico", "precio": 12, "hueco": "cabeza", "sprite": "accesorios/gorro_fiesta", "pivote": [4, 7]},
+  {"id": "gorro_lana", "nombre": "Gorro de lana", "tipo": "cosmetico", "precio": 15, "hueco": "cabeza", "sprite": "accesorios/gorro_lana", "pivote": [5, 6]},
+  {"id": "sombrero_vaquero", "nombre": "Sombrero vaquero", "tipo": "cosmetico", "precio": 25, "hueco": "cabeza", "sprite": "accesorios/sombrero_vaquero", "pivote": [7, 4]},
+  {"id": "sombrero_copa", "nombre": "Sombrero de copa", "tipo": "cosmetico", "precio": 30, "hueco": "cabeza", "sprite": "accesorios/sombrero_copa", "pivote": [5, 6]},
+  {"id": "casco_vikingo", "nombre": "Casco vikingo", "tipo": "cosmetico", "precio": 35, "hueco": "cabeza", "nivel_minimo": 7, "sprite": "accesorios/casco_vikingo", "pivote": [7, 5]},
+  {"id": "chaleco_azul", "nombre": "Chaleco azul", "tipo": "cosmetico", "precio": 25, "hueco": "traje", "sprite": "trajes/chaleco_azul", "por_etapa": true, "pivote": [0, 0], "icono": "iconos/chaleco_azul"},
+  {"id": "camiseta_rayas", "nombre": "Camiseta de rayas", "tipo": "cosmetico", "precio": 25, "hueco": "traje", "sprite": "trajes/camiseta_rayas", "por_etapa": true, "pivote": [0, 0], "icono": "iconos/camiseta_rayas"},
+  {"id": "sudadera", "nombre": "Sudadera roja", "tipo": "cosmetico", "precio": 30, "hueco": "traje", "sprite": "trajes/sudadera", "por_etapa": true, "pivote": [0, 0], "icono": "iconos/sudadera"},
+  {"id": "jersey_navideno", "nombre": "Jersey navideño", "tipo": "cosmetico", "precio": 35, "hueco": "traje", "sprite": "trajes/jersey_navideno", "por_etapa": true, "pivote": [0, 0], "icono": "iconos/jersey_navideno"},
+  {"id": "traje_heroe", "nombre": "Traje de héroe", "tipo": "cosmetico", "precio": 50, "hueco": "traje", "nivel_minimo": 7, "sprite": "trajes/traje_heroe", "por_etapa": true, "pivote": [0, 0], "icono": "iconos/traje_heroe"},
+  {"id": "fondo_parque", "nombre": "Fondo de parque", "tipo": "cosmetico", "precio": 30, "hueco": "fondo", "sprite": "accesorios/fondo_parque", "pivote": [0, 0]},
+  {"id": "fondo_playa", "nombre": "Fondo de playa", "tipo": "cosmetico", "precio": 35, "hueco": "fondo", "sprite": "accesorios/fondo_playa", "pivote": [0, 0]},
+  {"id": "fondo_noche", "nombre": "Fondo de noche", "tipo": "cosmetico", "precio": 35, "hueco": "fondo", "sprite": "accesorios/fondo_noche", "pivote": [0, 0]},
+  {"id": "fondo_espacio", "nombre": "Fondo espacial", "tipo": "cosmetico", "precio": 45, "hueco": "fondo", "nivel_minimo": 5, "sprite": "accesorios/fondo_espacio", "pivote": [0, 0]}
 ]

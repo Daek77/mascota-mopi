@@ -68,8 +68,8 @@ def cuerpo(etapa):
                 g[y][x] = "p"
         top = min(y for _, y in m)
         anc = {"cabeza": [16, top], "cara": [16, round(cy + 1)], "cuello": [16, round(cy + ry * 0.55)],
-               "espalda": [16, round(cy - 1)], "fondo": [0, 0]}
-        return g, anc
+               "espalda": [16, round(cy - 1)], "traje": [0, 0], "fondo": [0, 0]}
+        return g, anc, m
 
     w, h = {1: (14, 11), 2: (17, 14), 3: (19, 16), 4: (21, 19), 5: (23, 21)}[etapa]
     base = 28
@@ -97,8 +97,9 @@ def cuerpo(etapa):
         for (x, y) in ((2, 6), (3, 5), (3, 7), (4, 6), (28, 12), (27, 11), (27, 13), (26, 12)):
             g[y][x] = "y"
     anc = {"cabeza": [16, top], "cara": [16, round(cy - ry * 0.05)],
-           "cuello": [16, round(cy + ry * 0.62)], "espalda": [16, round(cy - ry * 0.35)], "fondo": [0, 0]}
-    return g, anc
+           "cuello": [16, round(cy + ry * 0.62)], "espalda": [16, round(cy - ry * 0.35)],
+           "traje": [0, 0], "fondo": [0, 0]}
+    return g, anc, m
 
 
 def fondo_nieve():
@@ -111,6 +112,127 @@ def fondo_nieve():
             g[25][x] = "w"
     for (x, y) in ((3, 3), (9, 7), (14, 2), (22, 5), (28, 9), (5, 13), (26, 17), (11, 18), (2, 21), (20, 12), (29, 22)):
         g[y][x] = "w"
+    return g
+
+
+# ---- trajes: se recortan a la forma del cuerpo de cada etapa ----
+# Cada patrón recibe (x, y, fila relativa 0..1 desde arriba del traje) y devuelve un color o "." (se ve el cuerpo).
+
+def _chaleco(x, y, f):
+    d = abs(x + 0.5 - CX)
+    if d <= 1.5:
+        return "."                        # abierto por delante
+    return "i" if d <= 2.5 else "n"       # ribete claro junto a la abertura
+
+def _rayas(x, y, f):
+    return "n" if y % 2 == 0 else "w"
+
+def _sudadera(x, y, f):
+    d = abs(x + 0.5 - CX)
+    if f < 0.25 and d in (1.5,) :
+        return "w"                        # cordones
+    if f > 0.6 and d <= 3:
+        return "R"                        # bolsillo
+    return "r"
+
+def _jersey(x, y, f):
+    if 0.35 <= f <= 0.6:
+        return "w" if (x + y) % 2 == 0 else "r"   # franja navideña
+    return "g"
+
+def _heroe(x, y, f):
+    d = abs(x + 0.5 - CX)
+    if f > 0.75:
+        return "Y"                        # cinturón
+    if f < 0.5 and d <= 1.5:
+        return "y"                        # emblema
+    return "r"
+
+TRAJES = {"chaleco_azul": _chaleco, "camiseta_rayas": _rayas, "sudadera": _sudadera,
+          "jersey_navideno": _jersey, "traje_heroe": _heroe}
+
+
+def traje(patron, g_cuerpo, mascara, anc, etapa):
+    """Traje de una etapa: cubre el cuerpo desde justo debajo de los ojos (sin pies ni colita).
+    La cara se dibuja encima, así que la boca queda sobre el traje."""
+    g = lienzo()
+    arriba = anc["cara"][1] + 2
+    abajo = 28 if etapa == 0 else 27
+    xs = [x for x, _ in mascara]
+    izq, der = min(xs), max(xs)
+    if etapa >= 4:
+        der -= 3                          # sin la colita
+    zona = [(x, y) for (x, y) in mascara if arriba <= y <= abajo and izq <= x <= der]
+    for (x, y) in zona:
+        if g_cuerpo[y][x] == "k":
+            g[y][x] = "k"                 # se mantiene el contorno
+        else:
+            c = patron(x, y, (y - arriba) / max(1, abajo - arriba))
+            if c != ".":
+                g[y][x] = c
+    return g
+
+
+def recortar(g):
+    """Recorta una cuadrícula a su contenido (para los iconos de la tienda)."""
+    filas = [y for y in range(L) if any(c != "." for c in g[y])]
+    cols = [x for x in range(L) if any(g[y][x] != "." for y in range(L))]
+    return [g[y][min(cols):max(cols) + 1] for y in range(min(filas), max(filas) + 1)]
+
+
+def fondo_parque():
+    g = [["i"] * L for _ in range(L)]
+    for (cx, cy, r) in ((7, 5, 2.2), (10, 5, 2.6), (13, 6, 2), (23, 9, 2), (26, 8, 2.5)):
+        for (x, y) in elipse(cx, cy, r, r * 0.6):
+            g[y][x] = "w"                  # nubes
+    for y in range(24, L):
+        for x in range(L):
+            g[y][x] = "G" if (x * 7 + y * 3) % 11 == 0 else "g"
+    for y in range(15, 24):
+        g[y][4] = g[y][5] = "t"            # tronco
+    for (x, y) in elipse(4.5, 12, 4.5, 4.5):
+        g[y][x] = "G" if (x + y) % 5 == 0 else "g"
+    return g
+
+
+def fondo_playa():
+    g = [["i"] * L for _ in range(L)]
+    for (x, y) in elipse(25.5, 5.5, 3.2, 3.2):
+        g[y][x] = "y"
+    for y in range(17, 23):
+        for x in range(L):
+            g[y][x] = "w" if (y in (18, 21) and (x + y) % 6 < 2) else "n"
+    for y in range(23, L):
+        for x in range(L):
+            g[y][x] = "E" if (x * 5 + y * 7) % 13 == 0 else "e"
+    return g
+
+
+def fondo_noche():
+    g = [["k"] * L for _ in range(L)]
+    luna = elipse(6.5, 6.5, 3.5, 3.5) - elipse(8, 5.5, 3, 3)
+    for (x, y) in luna:
+        g[y][x] = "e"
+    for (x, y) in ((14, 3), (20, 6), (27, 2), (24, 12), (11, 10), (29, 9), (17, 14), (3, 15), (28, 18)):
+        g[y][x] = "y" if (x + y) % 2 else "w"
+    for x in range(L):
+        h = 27 - (2 if 6 <= x <= 13 else 0) - (1 if 20 <= x <= 27 else 0)
+        for y in range(h, L):
+            g[y][x] = "M"
+    return g
+
+
+def fondo_espacio():
+    g = [["k"] * L for _ in range(L)]
+    for (x, y) in ((2, 2), (9, 4), (15, 1), (29, 3), (5, 11), (28, 15), (12, 26), (3, 29), (26, 28), (20, 19), (8, 18)):
+        g[y][x] = "w" if (x * y) % 3 else "y"
+    for (x, y) in elipse(24.5, 8.5, 4, 4):
+        g[y][x] = "M" if (x - 21) + (y - 5) > 5 else "m"
+    for x in range(18, 31):
+        if g[9][x] == "k" or abs(x - 24.5) > 4:
+            g[9][x] = "o"
+    for (x, y) in elipse(5.5, 23.5, 2, 2):
+        g[y][x] = "o"
     return g
 
 
@@ -188,6 +310,53 @@ ACCESORIOS = {
     ], [7, 1]),
     "capa": (capa(), [13, 0]),
     "fondo_nieve": ([("".join(f)) for f in fondo_nieve()], [0, 0]),
+    "fondo_parque": ([("".join(f)) for f in fondo_parque()], [0, 0]),
+    "fondo_playa": ([("".join(f)) for f in fondo_playa()], [0, 0]),
+    "fondo_noche": ([("".join(f)) for f in fondo_noche()], [0, 0]),
+    "fondo_espacio": ([("".join(f)) for f in fondo_espacio()], [0, 0]),
+    "gorro_fiesta": ([
+        "...cc...",
+        "...yy...",
+        "...rr...",
+        "..yyyy..",
+        "..rrrr..",
+        ".yyyyyy.",
+        ".rrrrrr.",
+        "yyyyyyyy",
+    ], [4, 7]),
+    "gorro_lana": ([
+        "....ww....",
+        "...wwww...",
+        "..mmmmmm..",
+        ".mmmmmmmm.",
+        ".mMmMmMmM.",
+        "mmmmmmmmmm",
+        "MMMMMMMMMM",
+    ], [5, 6]),
+    "sombrero_vaquero": ([
+        "....tttttt....",
+        "...tttttttt...",
+        "...tYYYYYYt...",
+        "...tttttttt...",
+        "tttttttttttttt",
+    ], [7, 4]),
+    "sombrero_copa": ([
+        "..kkkkkk..",
+        "..kkkkkk..",
+        "..kkkkkk..",
+        "..kkkkkk..",
+        "..rrrrrr..",
+        "..kkkkkk..",
+        "kkkkkkkkkk",
+    ], [5, 6]),
+    "casco_vikingo": ([
+        "k............k",
+        "EE..nnnnnn..EE",
+        ".EEnnnnnnnnEE.",
+        "..nnniinnnnn..",
+        "..nnnnnnnnnn..",
+        "..YYYYYYYYYY..",
+    ], [7, 5]),
 }
 
 
@@ -234,8 +403,10 @@ def escribir(ruta, filas):
 def main():
     especie_path = RAIZ / "especies" / "provisional" / "especie.json"
     especie = json.loads(especie_path.read_text())
+    cuerpos = []
     for i, etapa in enumerate(especie["etapas"]):
-        g, anc = cuerpo(i)
+        g, anc, m = cuerpo(i)
+        cuerpos.append((g, anc, m))
         escribir(SRC / "provisional" / f"cuerpo_{i}.txt", g)
         etapa["sprite"] = f"provisional/cuerpo_{i}"
         etapa["anclajes"] = anc
@@ -261,6 +432,28 @@ def main():
             escribir(SRC / "accesorios" / f"{item['id']}.txt", filas)
             item["sprite"] = f"accesorios/{item['id']}"
             item["pivote"] = pivote
+        elif item["id"] in TRAJES:
+            # un sprite por etapa (sprite_0 … sprite_5) + un icono recortado para la tienda
+            for i, (g, anc, m) in enumerate(cuerpos):
+                t = traje(TRAJES[item["id"]], g, m, anc, i)
+                escribir(SRC / "trajes" / f"{item['id']}_{i}.txt", t)
+                if i == 2:
+                    # icono de la tienda: Mopi (etapa Peque) con el traje y la cara normal
+                    icono = [fila[:] for fila in g]
+                    for y in range(L):
+                        for x in range(L):
+                            if t[y][x] != ".":
+                                icono[y][x] = t[y][x]
+                    cx, cy = anc["cara"]
+                    for dy, fila in enumerate(CARAS["normal"]):
+                        for dx, c in enumerate(fila):
+                            if c != ".":
+                                icono[cy - 1 + dy][cx - 5 + dx] = c
+                    escribir(SRC / "iconos" / f"{item['id']}.txt", recortar(icono))
+            item["sprite"] = f"trajes/{item['id']}"
+            item["por_etapa"] = True
+            item["pivote"] = [0, 0]
+            item["icono"] = f"iconos/{item['id']}"
         elif item["id"] in ICONOS:
             escribir(SRC / "iconos" / f"{item['id']}.txt", ICONOS[item["id"]])
             item["sprite"] = f"iconos/{item['id']}"

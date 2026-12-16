@@ -1,6 +1,9 @@
 // Dibuja a Mopi por capas en un canvas de 32×32 (SPEC §8).
 // Cada pieza se pinta en (anclaje − pivote), en este orden:
-export const ORDEN = ['fondo', 'espalda', 'cuerpo', 'expresion', 'cuello', 'cara', 'cabeza', 'efectos'];
+export const ORDEN = ['fondo', 'espalda', 'cuerpo', 'traje', 'expresion', 'cuello', 'cara', 'cabeza', 'efectos'];
+
+/** Sprite de un objeto puesto: los trajes tienen uno por etapa (sprite_0 … sprite_5). */
+export const spriteDe = (item, etapa) => (item.por_etapa ? `${item.sprite}_${etapa}` : item.sprite);
 
 const imagenes = new Map();
 function cargar(nombre) {
@@ -28,7 +31,7 @@ export function piezas(mascota, especie, tienda) {
   poner('expresion', cara.sprite, cara.pivote, anc[cara.anclaje]);
   for (const [hueco, id] of Object.entries(mascota.equipado || {})) {
     const item = id && tienda.find(i => i.id === id);
-    if (item?.sprite) poner(hueco, item.sprite, item.pivote, anc[hueco]);
+    if (item?.sprite) poner(hueco, spriteDe(item, mascota.etapa), item.pivote, anc[hueco]);
   }
   for (const ef of especie.efectos[mascota.salud] || []) poner('efectos', ef.sprite, ef.pivote, anc[ef.anclaje]);
   return ORDEN.flatMap(c => capas[c]);
@@ -46,8 +49,9 @@ export async function dibujar(canvas, mascota, especie, tienda) {
 
 /** Dibuja un objeto suelto, centrado y ampliado (miniaturas de la tienda y el armario). */
 export async function dibujarObjeto(canvas, item) {
-  if (!item?.sprite) return;
-  const img = await cargar(item.sprite).catch(() => null);
+  const nombre = item?.icono || item?.sprite;   // los trajes usan un icono recortado
+  if (!nombre) return;
+  const img = await cargar(nombre).catch(() => null);
   if (!img) return;
   // el lienzo se ajusta al objeto (cuadrado + 1 px de margen) para que la miniatura se vea grande
   const lado = Math.max(img.width, img.height) + 2;
